@@ -20,12 +20,13 @@
   };
 
   /* ---------- Hero: Deko im Hintergrund + Kategorie-Kacheln ---------- */
-  const first = (kat) => P.find((p) => p.kategorie === kat);
+  const animiert = (p) => p.typ !== 'einfach';
+  const first = (kat) => P.find((p) => p.kategorie === kat && animiert(p));
   const deko = [first('salate'), first('wraps'), first('sandwiches'), first('bowls')];
   $('#hero-deko').innerHTML = deko.map((p, i) =>
     p ? `<div class="deko d${i + 1}">${Food.render(p, { deko: true, crop: true })}</div>` : '').join('');
 
-  $('#kategorie-kacheln').innerHTML = K.map((k) => {
+  $('#kategorie-kacheln').innerHTML = K.filter((k) => first(k.id)).map((k) => {
     const p = first(k.id);
     return `<a class="kachel" href="#${k.id}">
       <span class="kachel-bild">${p ? Food.render(p, { deko: true, crop: true }) : ''}</span>
@@ -33,14 +34,31 @@
     </a>`;
   }).join('');
 
-  /* ---------- Menü-Links zu den Kategorien ---------- */
-  $('#nav-kategorien').innerHTML = K.map((k) => `<li><a href="#${k.id}">${esc(k.name)}</a></li>`).join('');
+  /* ---------- Kategorie-Leiste über dem Angebot ---------- */
+  $('#kat-links').innerHTML = K.map((k) => `<a href="#${k.id}">${esc(k.name)}</a>`).join('');
 
   /* ---------- Angebot ---------- */
+  const MERKMAL = { vegan: 'Vegan', vegetarisch: 'Vegetarisch', scharf: 'Scharf', warm: 'Warm' };
+  const badges = (p) => (p.merkmale || []).map((m) => `<span class="merkmal m-${esc(m)}">${esc(MERKMAL[m] || m)}</span>`).join('');
+  const hinzuForm = (p) => `<form class="hinzu" data-id="${p.id}">
+      <label><span class="sr-only">Portionen ${esc(p.name)}</span>
+        <input type="number" name="menge" min="1" max="999" value="10" inputmode="numeric">
+      </label>
+      <span class="hinzu-einheit">Port.</span>
+      <button class="btn btn-klein" type="submit">+ Zur Anfrage</button>
+    </form>`;
+
   function karte(p) {
     const [h1, h2] = HINTS[p.typ] || HINTS.bowl;
-    const merkmale = (p.merkmale || []).map((m) => `<span class="merkmal">${esc(m)}</span>`).join('');
-    return `<article class="produkt reveal" id="p-${p.id}">
+    const merkmale = badges(p);
+    if (p.typ === 'einfach') {
+      return `<article class="snack reveal" id="p-${p.id}" data-merkmale="${(p.merkmale || []).join(' ')}">
+        <div class="produkt-titel"><h3>${esc(p.name)}</h3>${merkmale}</div>
+        ${p.beschreibung ? `<p>${esc(p.beschreibung)}</p>` : ''}
+        <div class="produkt-fuss">${hinzuForm(p)}</div>
+      </article>`;
+    }
+    return `<article class="produkt reveal" id="p-${p.id}" data-merkmale="${(p.merkmale || []).join(' ')}">
       <div class="stage" role="button" tabindex="0" aria-pressed="false" aria-label="${esc(p.name)} – ${esc(h1)}">
         ${Food.render(p)}
         <span class="hint" data-open="${esc(h1)}" data-close="${esc(h2)}">${esc(h1)}</span>
@@ -51,13 +69,7 @@
         <p class="zutaten"><strong>Zutaten:</strong> ${Food.zutatenNamen(p).map(esc).join(', ')}</p>
         <div class="produkt-fuss">
           <span class="preis">${p.preis ? esc(p.preis) : 'Preis auf Anfrage'}</span>
-          <form class="hinzu" data-id="${p.id}">
-            <label><span class="sr-only">Portionen</span>
-              <input type="number" name="menge" min="1" max="999" value="10" inputmode="numeric">
-            </label>
-            <span class="hinzu-einheit">Port.</span>
-            <button class="btn btn-klein" type="submit">+ Zur Anfrage</button>
-          </form>
+          ${hinzuForm(p)}
         </div>
       </div>
     </article>`;
@@ -72,12 +84,36 @@
           <h2 id="h-${k.id}">${esc(k.name)}</h2>
           <p class="lead">${esc(k.text)}</p>
         </div>
-        <div class="produkte">${prods.map(karte).join('')}</div>
+        <div class="${prods.every((p) => p.typ === 'einfach') ? 'snacks' : 'produkte'}">${prods.map(karte).join('')}</div>
       </div>
     </section>`;
   }).join('');
 
   $$('.stage').forEach(Food.attach);
+
+  /* ---------- Filter: Alle / Vegetarisch / Vegan ---------- */
+  $('#filter').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-filter]');
+    if (!btn) return;
+    const fl = btn.dataset.filter;
+    $$('#filter button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    $$('.produkt, .snack').forEach((el) => {
+      const m = el.dataset.merkmale.split(' ');
+      const ok = fl === 'alle' || m.includes(fl) || (fl === 'vegetarisch' && m.includes('vegan'));
+      el.hidden = !ok;
+      if (ok) el.classList.add('drin');
+    });
+    $$('.kategorie').forEach((sec) => { sec.hidden = !sec.querySelector('.produkt:not([hidden]), .snack:not([hidden])'); });
+  });
+
+  // aktive Kategorie in der Leiste hervorheben
+  if ('IntersectionObserver' in window) {
+    const katIo = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      $$('#kat-links a').forEach((a) => a.classList.toggle('aktiv', a.getAttribute('href') === '#' + en.target.id));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    $$('.kategorie').forEach((sec) => katIo.observe(sec));
+  }
 
   /* ---------- Anfrageliste ---------- */
   const auswahl = new Map();

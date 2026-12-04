@@ -137,7 +137,38 @@ h1, h2, h3 { font-family: 'Outfit', 'Inter', sans-serif; line-height: 1.15; lett
 .lead { color: var(--grau); font-size: 1.08rem; margin: 0; }
 
 /* ---------- Produktkarten ---------- */
-.produkte { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 28px; }
+.produkte { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 26px; }
+.snacks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+.snack {
+  background: var(--papier); border: 1px solid var(--linie); border-radius: 18px; padding: 18px 18px 16px;
+  display: flex; flex-direction: column; box-shadow: var(--schatten);
+}
+.kategorie:nth-child(even) .snack { background: var(--creme); }
+.snack h3 { font-size: 1.1rem; margin: 0; }
+.snack p { margin: 6px 0 0; color: var(--grau); font-size: .92rem; }
+.snack .produkt-fuss { padding-top: 14px; justify-content: flex-end; }
+
+/* ---------- Kategorie-Leiste & Filter ---------- */
+.kat-leiste {
+  position: sticky; top: var(--kopf-hoehe); z-index: 40; margin-top: 30px;
+  background: rgba(250, 246, 236, .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linie);
+}
+.kat-leiste-innen { display: flex; align-items: center; gap: 16px; padding-top: 10px; padding-bottom: 10px; }
+.kat-links { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; }
+.kat-links::-webkit-scrollbar { display: none; }
+.kat-links a {
+  flex: none; padding: 8px 14px; border-radius: 999px; text-decoration: none; color: var(--tinte);
+  font-weight: 600; font-size: .92rem; transition: background .2s, color .2s;
+}
+.kat-links a:hover { background: #efe8d6; }
+.kat-links a.aktiv { background: var(--wald); color: #fff; }
+.filter { display: flex; gap: 4px; padding: 4px; background: #efe8d6; border-radius: 999px; flex: none; }
+.filter button {
+  border: 0; background: transparent; padding: 6px 12px; border-radius: 999px; font: 600 .85rem 'Inter', sans-serif;
+  color: var(--grau); cursor: pointer;
+}
+.filter button[aria-pressed="true"] { background: #fff; color: var(--wald); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+[hidden] { display: none !important; }
 .produkt {
   background: var(--papier); border: 1px solid var(--linie); border-radius: var(--radius);
   overflow: hidden; box-shadow: var(--schatten); display: flex; flex-direction: column;
@@ -162,11 +193,13 @@ h1, h2, h3 { font-family: 'Outfit', 'Inter', sans-serif; line-height: 1.15; lett
 
 .produkt-info { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
 .produkt-titel { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.produkt-titel h3 { font-size: 1.4rem; margin: 0; }
+.produkt-titel h3 { font-size: 1.3rem; margin: 0; }
 .merkmal {
   font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
   padding: 3px 9px; border-radius: 999px; background: #e3f2d3; color: #2f6b1f;
 }
+.merkmal.m-scharf { background: #fde3dc; color: #b23a1e; }
+.merkmal.m-warm { background: #fdf0d5; color: #9a5b00; }
 .produkt-info p { margin: 8px 0 0; color: var(--grau); }
 .produkt-info .zutaten { font-size: .9rem; }
 .zutaten strong { color: var(--tinte); }
@@ -214,6 +247,15 @@ h1, h2, h3 { font-family: 'Outfit', 'Inter', sans-serif; line-height: 1.15; lett
 .is-open .food .w-spiral { transform: rotate(540deg); }
 .food .w-fill .ing { opacity: 0; }
 .is-open .food .w-fill .ing { opacity: 1; }
+/* Foto-Modus */
+.food .vessel-foto, .food .ganz-foto { transform-origin: 0 0; }
+.food .vessel-foto { transform: translate(var(--gx), var(--gy)) scale(1); transition: transform .8s cubic-bezier(.3, 1.2, .4, 1); }
+.is-open .food .vessel-foto { transform: translate(var(--gx), calc(var(--gy) + 4px)) scale(.46); }
+.food .ganz-foto { transform: translate(var(--gx), var(--gy)) scale(1); transition: opacity .35s, transform .6s ease; }
+.is-open .food .ganz-foto { opacity: 0; transform: translate(var(--gx), var(--gy)) scale(1.08); }
+.food.foto .ing { opacity: 0; }
+.is-open .food.foto .ing { opacity: 1; }
+.food image { image-rendering: auto; }
 /* Sandwich + Wrap */
 .food .sw-schatten { transition: opacity .3s; }
 .is-open .food .sw-schatten { opacity: 0; }
@@ -312,8 +354,11 @@ fieldset.feld { border: 0; padding: 0; margin: 0; }
   .d3 { width: 52vw; left: -14vw; bottom: 3%; }
   .d4 { width: 58vw; right: -20vw; bottom: -2%; }
   .deko { opacity: .55; }
-  .kacheln { gap: 10px; }
-  .kachel { width: calc(50% - 5px); max-width: 160px; }
+  .kacheln { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 36px -16px 0; padding: 0 16px 6px; scrollbar-width: none; }
+  .kacheln::-webkit-scrollbar { display: none; }
+  .kachel { flex: none; width: 104px; }
+  .kat-leiste-innen { flex-direction: column; align-items: stretch; gap: 8px; }
+  .filter { align-self: flex-start; }
   .formular { grid-template-columns: 1fr; }
   .box { padding: 20px; }
   .fuss-grid { grid-template-columns: 1fr; }

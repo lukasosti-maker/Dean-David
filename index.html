@@ -23,8 +23,7 @@
         <span></span><span></span><span></span>
       </button>
       <nav class="nav-links" id="nav-links" aria-label="Hauptmenü">
-        <ul id="nav-kategorien"></ul>
-        <ul><li><a href="#ablauf">So geht's</a></li></ul>
+        <ul><li><a href="#angebot">Speisekarte</a></li><li><a href="#ablauf">So geht's</a></li><li><a href="#anfrage">Kontakt</a></li></ul>
         <a class="btn btn-hell btn-klein" href="#anfrage">Catering anfragen <span class="anfrage-zahl" hidden>0</span></a>
       </nav>
     </div>
@@ -59,6 +58,16 @@
         <p class="eyebrow">Unser Angebot</p>
         <h2>Schau rein – im wahrsten Sinne.</h2>
         <p>Tippe auf ein Gericht und sieh, was drinsteckt: Die Zutaten fliegen aus der Bowl, der Wrap rollt sich auf und das Sandwich zerlegt sich in seine Schichten.</p>
+      </div>
+      <div class="kat-leiste">
+        <div class="wrap kat-leiste-innen">
+          <nav class="kat-links" id="kat-links" aria-label="Kategorien der Speisekarte"></nav>
+          <div class="filter" id="filter" role="group" aria-label="Filter">
+            <button type="button" data-filter="alle" aria-pressed="true">Alle</button>
+            <button type="button" data-filter="vegetarisch" aria-pressed="false">Vegetarisch</button>
+            <button type="button" data-filter="vegan" aria-pressed="false">Vegan</button>
+          </div>
+        </div>
       </div>
       <div id="angebot-inhalt"></div>
     </div>
