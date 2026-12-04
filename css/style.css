@@ -256,6 +256,13 @@ h1, h2, h3 { font-family: 'Outfit', 'Inter', sans-serif; line-height: 1.15; lett
 .food.foto .ing { opacity: 0; }
 .is-open .food.foto .ing { opacity: 1; }
 .food image { image-rendering: auto; }
+/* Foto-Wrap: der Wrap rollt nach rechts weg, dahinter entrollt sich die Tortilla */
+.food .wf-sheet { transform-origin: 10px 215px; transform: scaleX(.04); opacity: 0; transition: transform .95s cubic-bezier(.5, 0, .2, 1), opacity .15s .8s; }
+.is-open .food .wf-sheet { transform: scaleX(1); opacity: 1; transition: transform .95s cubic-bezier(.5, 0, .2, 1), opacity .15s; }
+.food .wf-roll { transform-origin: 300px 225px; transition: transform .95s cubic-bezier(.5, 0, .2, 1), opacity .3s; }
+.is-open .food .wf-roll { transform: translateX(250px) scale(.22) rotate(300deg); opacity: 0; transition: transform .95s cubic-bezier(.5, 0, .2, 1), opacity .3s .6s; }
+/* Foto-Sandwich: Brothälften gehen auseinander */
+.food.foto .ing.brot { transition: transform .8s cubic-bezier(.3, 1.15, .45, 1), opacity .25s; }
 /* Sandwich + Wrap */
 .food .sw-schatten { transition: opacity .3s; }
 .is-open .food .sw-schatten { opacity: 0; }

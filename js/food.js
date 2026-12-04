@@ -582,6 +582,64 @@
     </svg>`;
   }
 
+  /* =====================================================================
+     FOTO-VERSIONEN: Wrap (rollt sich auf) und Sandwich/Flatbread (geht auseinander)
+     ===================================================================== */
+  // Raster für die Zutaten: bis zu 3 Spalten, mittig ausgerichtet
+  function raster(n, cy, dy, dx) {
+    const cols = Math.min(3, n), rows = Math.ceil(n / cols);
+    return Array.from({ length: n }, (_, i) => {
+      const r = Math.floor(i / cols), j = i % cols, m = Math.min(cols, n - r * cols);
+      return [300 + (j - (m - 1) / 2) * dx, cy + (r - (rows - 1) / 2) * dy];
+    });
+  }
+
+  function wrapFoto(p, o) {
+    const items = p.zutaten.filter((k) => Z[k] || console.warn('Unbekannte Zutat:', k));
+    const n = items.length;
+    const FS = n > 6 ? 88 : 100;
+    const pos = raster(n, 210, n > 6 ? 112 : 130, 168);
+    const fills = items.map((k, i) => {
+      const [x, y] = pos[i];
+      return `<g class="ing" style="--hx:470px;--hy:215px;--hs:.15;--ex:${f(x)}px;--ey:${f(y)}px;--es:1;--d:${(0.5 + 0.05 * i).toFixed(2)}s">` +
+        `${zArt(p, k, Z[k], FS, 1.5)}${lbl(Z[k].name, FS * 0.55 + 6, 1, n > 6 ? 15.5 : 17)}</g>`;
+    }).join('');
+    return `<svg class="food wrap foto" viewBox="0 0 600 460" aria-hidden="true" ${meta(p, o)}>
+      <g class="wf-sheet"><g transform="translate(300 215)">${img(FOTO.schalen + (p.tortilla || 'tortilla') + FOTO.endung, 580, 360, 'pflicht')}</g></g>
+      <g class="wf-roll"><g transform="translate(300 225)">${img(FOTO.gerichte + p.id + FOTO.endung, 500, 340, 'pflicht')}</g></g>
+      ${fills}
+    </svg>`;
+  }
+
+  function sandwichFoto(p, o) {
+    const g = 'f' + (++uid);
+    const L = p.schichten.filter((k) => S[k] || console.warn('Unbekannte Schicht:', k));
+    const unten = L[0], oben = L[L.length - 1], mitte = L.slice(1, -1).reverse();
+    const n = mitte.length;
+    const FS = n > 6 ? 84 : 94;
+    const fladen = unten.startsWith('fladen');
+    const pos = raster(n, fladen ? 218 : 228, n > 3 ? 124 : 0, 168);
+    const sArt = (k, w, h) => img(FOTO.schichten + k + FOTO.endung, w, h) +
+      `<g class="ersatz" style="display:none" transform="scale(${f(w / 330)})">${S[k].draw(g)}</g>`;
+    const brot = (k, y, w, h, d) =>
+      `<g class="ing brot" style="--hx:300px;--hy:225px;--hs:.9;--ex:300px;--ey:${y}px;--es:1;--d:${d}s">${sArt(k, w, h)}</g>`;
+    const fills = mitte.map((k, i) => {
+      const [x, y] = pos[i];
+      return `<g class="ing" style="--hx:300px;--hy:225px;--hs:.2;--ex:${f(x)}px;--ey:${f(y)}px;--es:1;--d:${(0.18 + 0.05 * i).toFixed(2)}s">` +
+        `${sArt(k, FS, FS)}${lbl(S[k].name, FS * 0.55 + 6, 1, 16)}</g>`;
+    }).join('');
+    return `<svg class="food sandwich foto" viewBox="0 0 600 460" aria-hidden="true" ${meta(p, o)}>
+      <defs>
+        <linearGradient id="${g}-crust" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a462"/><stop offset=".6" stop-color="#b98443"/><stop offset="1" stop-color="#9c6a2e"/></linearGradient>
+        <linearGradient id="${g}-flat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dcaa"/><stop offset="1" stop-color="#d9a85f"/></linearGradient>
+      </defs>
+      ${fladen ? brot(unten, 402, 260, 88, '0') : brot(unten, 412, 340, 80, '0')}
+      ${fills}
+      ${fladen ? brot(oben, 46, 290, 108, '0') : brot(oben, 50, 340, 100, '0')}
+      <g class="ganz-foto" style="--gx:300px;--gy:225px">${img(FOTO.gerichte + p.id + FOTO.endung, 500, 330, 'pflicht')}</g>
+    </svg>`;
+  }
+
   /* ---------- Öffentliche Funktionen ---------- */
   function render(p, o) {
     o = o || {};
@@ -589,8 +647,8 @@
     if (p.foto && o.deko) {
       return `<svg class="food foto" viewBox="-200 -160 400 320" aria-hidden="true" ${meta(p, o)}>${img(FOTO.gerichte + p.id + FOTO.endung, 400, 320, 'pflicht')}</svg>`;
     }
-    if (p.typ === 'wrap') return wrapSVG(p, o);
-    if (p.typ === 'sandwich') return sandwichSVG(p, o);
+    if (p.typ === 'wrap') return p.foto ? wrapFoto(p, o) : wrapSVG(p, o);
+    if (p.typ === 'sandwich') return p.foto ? sandwichFoto(p, o) : sandwichSVG(p, o);
     return bowlSVG(p, o);
   }
 
@@ -627,7 +685,7 @@
   // Alle Bilder, die ein Gericht im Foto-Modus braucht
   function bilderListe(p) {
     if (p.typ === 'sandwich') return [FOTO.gerichte + p.id + FOTO.endung].concat(p.schichten.map((k) => FOTO.schichten + k + FOTO.endung));
-    if (p.typ === 'wrap') return [FOTO.gerichte + p.id + FOTO.endung, FOTO.schalen + 'tortilla' + FOTO.endung].concat(p.zutaten.map((k) => FOTO.zutaten + k + FOTO.endung));
+    if (p.typ === 'wrap') return [FOTO.gerichte + p.id + FOTO.endung, FOTO.schalen + (p.tortilla || 'tortilla') + FOTO.endung].concat(p.zutaten.map((k) => FOTO.zutaten + k + FOTO.endung));
     return [FOTO.gerichte + p.id + FOTO.endung, FOTO.schalen + (p.schale || 'weiss') + FOTO.endung].concat([p.basis].concat(p.zutaten).map((k) => FOTO.zutaten + k + FOTO.endung));
   }
 

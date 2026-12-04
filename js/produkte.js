@@ -143,31 +143,31 @@ window.PRODUKTE = [
 
   /* ================= WRAPS ================= */
   {
-    id: 'caesar-chicken-wrap', kategorie: 'wraps', typ: 'wrap', name: 'Caesar Chicken Wrap',
+    id: 'caesar-chicken-wrap', kategorie: 'wraps', typ: 'wrap', foto: true, name: 'Caesar Chicken Wrap',
     beschreibung: 'Handgedreht mit gegrillten Hähnchen-Filetstreifen, Kirschtomaten, Ei, ital. Hartkäse, Rucola & Salat, Frischkäse und Caesar Dressing.',
     zutaten: ['haehnchen', 'tomate', 'ei', 'hartkaese', 'rucola', 'salat', 'frischkaese', 'caesar'],
     preis: null,
   },
   {
-    id: 'veggie-goat-wrap', kategorie: 'wraps', typ: 'wrap', name: 'Veggie Goat Wrap',
+    id: 'veggie-goat-wrap', kategorie: 'wraps', typ: 'wrap', foto: true, name: 'Veggie Goat Wrap',
     beschreibung: 'Handgedreht mit französischem Ziegenkäse, Datteln, Weintrauben, Walnüssen, Paprika, Rucola & Salat, Frischkäse und Honey Mustard Dressing.',
     zutaten: ['ziegenkaese', 'datteln', 'weintrauben', 'walnuesse', 'paprika', 'rucola', 'salat', 'frischkaese', 'honigsenf'],
     merkmale: ['vegetarisch'], preis: null,
   },
   {
-    id: 'falafel-mezze-wrap', kategorie: 'wraps', typ: 'wrap', name: 'Falafel Mezze Wrap',
+    id: 'falafel-mezze-wrap', kategorie: 'wraps', typ: 'wrap', foto: true, name: 'Falafel Mezze Wrap',
     beschreibung: 'Handgedreht mit Falafel, cremigem Hummus, Avocado, Rotkohl, Minze, Granatapfelkernen, Rucola, Salat und Mexican Salsa.',
     zutaten: ['falafel', 'hummus', 'avocado', 'rotkohl', 'minze', 'granatapfel', 'rucola', 'salat', 'salsa'],
     merkmale: ['vegan'], preis: null,
   },
   {
-    id: 'hot-chicken-teriyaki-wrap', kategorie: 'wraps', typ: 'wrap', name: 'Hot Chicken Teriyaki Wrap',
+    id: 'hot-chicken-teriyaki-wrap', kategorie: 'wraps', typ: 'wrap', foto: true, tortilla: 'tortilla-gegrillt', name: 'Hot Chicken Teriyaki Wrap',
     beschreibung: 'Frisch gegrillter Wrap mit Hähnchen-Filet, Reis, Babyspinat, Kirschtomaten, Gurken, Frischkäse und Teriyaki Sauce.',
     zutaten: ['haehnchen', 'reis', 'spinat', 'tomate', 'gurke', 'frischkaese', 'teriyaki'],
     merkmale: ['warm'], preis: null,
   },
   {
-    id: 'hot-kebab-wrap', kategorie: 'wraps', typ: 'wrap', name: 'Hot Kebab Wrap',
+    id: 'hot-kebab-wrap', kategorie: 'wraps', typ: 'wrap', foto: true, tortilla: 'tortilla-gegrillt', name: 'Hot Kebab Wrap',
     beschreibung: 'Frisch gegrillter Wrap mit Harissa-Reis, planted.kebab, Babyspinat, mariniertem Rotkohl, Gurken, Kirschtomaten, roten Zwiebeln, Minze und Kebab Sauce.',
     zutaten: ['harissareis', 'kebab', 'spinat', 'rotkohl', 'gurke', 'tomate', 'zwiebel', 'minze', 'kebabsauce'],
     merkmale: ['vegan', 'warm'], preis: null,
@@ -175,19 +175,19 @@ window.PRODUKTE = [
 
   /* ================= FLATBREADS ================= */
   {
-    id: 'pesto-chicken-flatbread', kategorie: 'flatbreads', typ: 'sandwich', name: 'Pesto Chicken Flatbread',
+    id: 'pesto-chicken-flatbread', kategorie: 'flatbreads', typ: 'sandwich', foto: true, name: 'Pesto Chicken Flatbread',
     beschreibung: 'Frisch gegrilltes Flatbread mit Hähnchen-Filet, Strauchtomaten, Mozzarella, Babyspinat, Frischkäse und Chimichurri.',
     schichten: ['fladen_unten', 'frischkaese', 'spinat', 'haehnchen', 'tomate', 'mozzarella', 'chimichurri', 'fladen_oben'],
     preis: null,
   },
   {
-    id: 'oliven-schafskaese-flatbread', kategorie: 'flatbreads', typ: 'sandwich', name: 'Oliven Schafskäse Flatbread',
+    id: 'oliven-schafskaese-flatbread', kategorie: 'flatbreads', typ: 'sandwich', foto: true, name: 'Oliven Schafskäse Flatbread',
     beschreibung: 'Frisch gegrilltes Flatbread mit Schafskäse, Oliventapenade, Strauchtomaten, Kresse, Rucola und Frischkäse.',
     schichten: ['fladen_unten', 'frischkaese', 'tapenade', 'rucola', 'tomate', 'schafskaese', 'kresse', 'fladen_oben'],
     merkmale: ['vegetarisch'], preis: null,
   },
   {
-    id: 'creamy-coriander-avocado-flatbread', kategorie: 'flatbreads', typ: 'sandwich', name: 'Creamy Coriander Avocado Flatbread',
+    id: 'creamy-coriander-avocado-flatbread', kategorie: 'flatbreads', typ: 'sandwich', foto: true, name: 'Creamy Coriander Avocado Flatbread',
     beschreibung: 'Frisch gegrilltes Flatbread mit Avocado, Strauchtomaten, ital. Hartkäse, Koriander, Mexican Salsa und Frischkäse.',
     schichten: ['fladen_unten', 'frischkaese', 'salsa', 'avocado', 'tomate', 'hartkaese', 'koriander', 'fladen_oben'],
     merkmale: ['vegetarisch'], preis: null,
@@ -195,19 +195,19 @@ window.PRODUKTE = [
 
   /* ================= SANDWICHES ================= */
   {
-    id: 'avocado-mozzarella-sandwich', kategorie: 'sandwiches', typ: 'sandwich', name: 'Avocado Mozzarella Sandwich',
+    id: 'avocado-mozzarella-sandwich', kategorie: 'sandwiches', typ: 'sandwich', foto: true, name: 'Avocado Mozzarella Sandwich',
     beschreibung: 'Frisch gegrilltes Sandwich mit Avocado, Mozzarella, Strauchtomaten, Babyspinat, Basilikum und Sundried Tomato Aufstrich.',
     schichten: ['brot_unten', 'sundried', 'spinat', 'tomate', 'mozzarella', 'avocado', 'basilikum', 'brot_oben'],
     merkmale: ['vegetarisch'], preis: null,
   },
   {
-    id: 'chicken-avocado-sandwich', kategorie: 'sandwiches', typ: 'sandwich', name: 'Chicken Avocado Sandwich',
+    id: 'chicken-avocado-sandwich', kategorie: 'sandwiches', typ: 'sandwich', foto: true, name: 'Chicken Avocado Sandwich',
     beschreibung: 'Frisch gegrilltes Sandwich mit Hähnchen-Filetstreifen, Avocado, Babyspinat, Strauchtomaten, Basilikum und Sundried Tomato Aufstrich.',
     schichten: ['brot_unten', 'sundried', 'spinat', 'haehnchen', 'avocado', 'tomate', 'basilikum', 'brot_oben'],
     preis: null,
   },
   {
-    id: 'vegan-sweet-potato-sandwich', kategorie: 'sandwiches', typ: 'sandwich', name: 'Vegan Sweet Potato Sandwich',
+    id: 'vegan-sweet-potato-sandwich', kategorie: 'sandwiches', typ: 'sandwich', foto: true, name: 'Vegan Sweet Potato Sandwich',
     beschreibung: 'Frisch gegrilltes Sandwich mit Süßkartoffel, Rotkohl, Babyspinat, Crunchy Onions, frischer Kresse und Miso Mayo.',
     schichten: ['brot_unten', 'misomayo', 'spinat', 'suesskartoffel', 'rotkohl', 'roestzwiebeln', 'kresse', 'brot_oben'],
     merkmale: ['vegan'], preis: null,

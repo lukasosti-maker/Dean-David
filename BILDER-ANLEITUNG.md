@@ -97,7 +97,7 @@ Claude speichert die Bilder als `.webp` (viel kleiner als PNG, lädt schneller).
 
 ## Komplette Liste aller Bilder
 
-Insgesamt sind es 113 Bilder, davon sind **66 schon da** (abgehakt). Die Zahl in Klammern sagt, in wie vielen Gerichten das Bild vorkommt.
+Insgesamt sind es 114 Bilder, davon sind **110 schon da** (abgehakt). Die Zahl in Klammern sagt, in wie vielen Gerichten das Bild vorkommt.
 
 ### Ganze Gerichte (28)
 
@@ -118,22 +118,23 @@ Insgesamt sind es 113 Bilder, davon sind **66 schon da** (abgehakt). Die Zahl in
 - [x] `gerichte/california-poke-bowl`: California Poke Bowl
 - [ ] `gerichte/yellow-avocado-curry`: Yellow Avocado Curry
 - [ ] `gerichte/red-thai-chicken-curry`: Red Thai Chicken Curry
-- [ ] `gerichte/caesar-chicken-wrap`: Caesar Chicken Wrap
-- [ ] `gerichte/veggie-goat-wrap`: Veggie Goat Wrap
-- [ ] `gerichte/falafel-mezze-wrap`: Falafel Mezze Wrap
-- [ ] `gerichte/hot-chicken-teriyaki-wrap`: Hot Chicken Teriyaki Wrap
-- [ ] `gerichte/hot-kebab-wrap`: Hot Kebab Wrap
-- [ ] `gerichte/pesto-chicken-flatbread`: Pesto Chicken Flatbread
-- [ ] `gerichte/oliven-schafskaese-flatbread`: Oliven Schafskäse Flatbread
-- [ ] `gerichte/creamy-coriander-avocado-flatbread`: Creamy Coriander Avocado Flatbread
-- [ ] `gerichte/avocado-mozzarella-sandwich`: Avocado Mozzarella Sandwich
-- [ ] `gerichte/chicken-avocado-sandwich`: Chicken Avocado Sandwich
-- [ ] `gerichte/vegan-sweet-potato-sandwich`: Vegan Sweet Potato Sandwich
+- [x] `gerichte/caesar-chicken-wrap`: Caesar Chicken Wrap
+- [x] `gerichte/veggie-goat-wrap`: Veggie Goat Wrap
+- [x] `gerichte/falafel-mezze-wrap`: Falafel Mezze Wrap
+- [x] `gerichte/hot-chicken-teriyaki-wrap`: Hot Chicken Teriyaki Wrap
+- [x] `gerichte/hot-kebab-wrap`: Hot Kebab Wrap
+- [x] `gerichte/pesto-chicken-flatbread`: Pesto Chicken Flatbread
+- [x] `gerichte/oliven-schafskaese-flatbread`: Oliven Schafskäse Flatbread
+- [x] `gerichte/creamy-coriander-avocado-flatbread`: Creamy Coriander Avocado Flatbread
+- [x] `gerichte/avocado-mozzarella-sandwich`: Avocado Mozzarella Sandwich
+- [x] `gerichte/chicken-avocado-sandwich`: Chicken Avocado Sandwich
+- [x] `gerichte/vegan-sweet-potato-sandwich`: Vegan Sweet Potato Sandwich
 
-### Schale & Tortilla (2)
+### Schale & Tortilla (3)
 
 - [x] `schalen/weiss`: leere Schale (17)
-- [ ] `schalen/tortilla`: flache Tortilla (5)
+- [x] `schalen/tortilla`: flache Tortilla (3)
+- [x] `schalen/tortilla-gegrillt`: flache Tortilla (2)
 
 ### Zutaten (59)
 
@@ -165,7 +166,7 @@ Insgesamt sind es 113 Bilder, davon sind **66 schon da** (abgehakt). Die Zahl in
 - [x] `zutaten/sojasesam`: Soja Sesam Sauce (3)
 - [x] `zutaten/mango`: Mango (3)
 - [x] `zutaten/rucola`: Rucola (3)
-- [ ] `zutaten/frischkaese`: Frischkäse (3)
+- [x] `zutaten/frischkaese`: Frischkäse (3)
 - [x] `zutaten/suesskartoffel`: Süßkartoffel (2)
 - [x] `zutaten/croutons`: Croûtons (2)
 - [x] `zutaten/ziegenkaese`: Ziegenkäse (2)
@@ -190,37 +191,37 @@ Insgesamt sind es 113 Bilder, davon sind **66 schon da** (abgehakt). Die Zahl in
 - [x] `zutaten/kartoffeln`: Roast Potatoes (1)
 - [ ] `zutaten/mangokokos`: Mango Kokos Sauce (1)
 - [ ] `zutaten/redthai`: Red Thai Sauce (1)
-- [ ] `zutaten/datteln`: Datteln (1)
-- [ ] `zutaten/salsa`: Mexican Salsa (1)
-- [ ] `zutaten/harissareis`: Harissa-Reis (1)
-- [ ] `zutaten/kebab`: planted.kebab (1)
-- [ ] `zutaten/zwiebel`: Rote Zwiebeln (1)
-- [ ] `zutaten/kebabsauce`: Kebab Sauce (1)
+- [x] `zutaten/datteln`: Datteln (1)
+- [x] `zutaten/salsa`: Mexican Salsa (1)
+- [x] `zutaten/harissareis`: Harissa-Reis (1)
+- [x] `zutaten/kebab`: planted.kebab (1)
+- [x] `zutaten/zwiebel`: Rote Zwiebeln (1)
+- [x] `zutaten/kebabsauce`: Kebab Sauce (1)
 
 ### Sandwich-Schichten, von der Seite (24)
 
-- [ ] `schichten/tomate`: Strauchtomaten (5)
-- [ ] `schichten/spinat`: Babyspinat (4)
-- [ ] `schichten/fladen_unten`: Flatbread (3)
-- [ ] `schichten/frischkaese`: Frischkäse (3)
-- [ ] `schichten/fladen_oben`: Flatbread (3)
-- [ ] `schichten/avocado`: Avocado (3)
-- [ ] `schichten/brot_unten`: Sandwichbrot (3)
-- [ ] `schichten/brot_oben`: Sandwichbrot (3)
-- [ ] `schichten/haehnchen`: Hähnchen-Filet (2)
-- [ ] `schichten/mozzarella`: Mozzarella (2)
-- [ ] `schichten/kresse`: Kresse (2)
-- [ ] `schichten/sundried`: Sundried Tomato Aufstrich (2)
-- [ ] `schichten/basilikum`: Basilikum (2)
-- [ ] `schichten/chimichurri`: Chimichurri (1)
-- [ ] `schichten/tapenade`: Oliventapenade (1)
-- [ ] `schichten/rucola`: Rucola (1)
-- [ ] `schichten/schafskaese`: Schafskäse (1)
-- [ ] `schichten/salsa`: Mexican Salsa (1)
-- [ ] `schichten/hartkaese`: Ital. Hartkäse (1)
-- [ ] `schichten/koriander`: Koriander (1)
-- [ ] `schichten/misomayo`: Miso Mayo (1)
-- [ ] `schichten/suesskartoffel`: Süßkartoffel (1)
-- [ ] `schichten/rotkohl`: Rotkohl (1)
-- [ ] `schichten/roestzwiebeln`: Crunchy Onions (1)
+- [x] `schichten/tomate`: Strauchtomaten (5)
+- [x] `schichten/spinat`: Babyspinat (4)
+- [x] `schichten/fladen_unten`: Flatbread (3)
+- [x] `schichten/frischkaese`: Frischkäse (3)
+- [x] `schichten/fladen_oben`: Flatbread (3)
+- [x] `schichten/avocado`: Avocado (3)
+- [x] `schichten/brot_unten`: Sandwichbrot (3)
+- [x] `schichten/brot_oben`: Sandwichbrot (3)
+- [x] `schichten/haehnchen`: Hähnchen-Filet (2)
+- [x] `schichten/mozzarella`: Mozzarella (2)
+- [x] `schichten/kresse`: Kresse (2)
+- [x] `schichten/sundried`: Sundried Tomato Aufstrich (2)
+- [x] `schichten/basilikum`: Basilikum (2)
+- [x] `schichten/chimichurri`: Chimichurri (1)
+- [x] `schichten/tapenade`: Oliventapenade (1)
+- [x] `schichten/rucola`: Rucola (1)
+- [x] `schichten/schafskaese`: Schafskäse (1)
+- [x] `schichten/salsa`: Mexican Salsa (1)
+- [x] `schichten/hartkaese`: Ital. Hartkäse (1)
+- [x] `schichten/koriander`: Koriander (1)
+- [x] `schichten/misomayo`: Miso Mayo (1)
+- [x] `schichten/suesskartoffel`: Süßkartoffel (1)
+- [x] `schichten/rotkohl`: Rotkohl (1)
+- [x] `schichten/roestzwiebeln`: Crunchy Onions (1)
 
