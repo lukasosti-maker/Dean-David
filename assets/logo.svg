@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img" aria-label="dean&amp;david Catering">
+  <!-- PLATZHALTER-LOGO: Bitte durch die offizielle Logo-Datei ersetzen
+       (gleicher Dateiname assets/logo.svg – oder logo.png und in index.html anpassen). -->
+  <text x="320" y="128" text-anchor="middle"
+        font-family="'Outfit', 'Arial Rounded MT Bold', 'Helvetica Neue', Arial, sans-serif"
+        font-size="124" font-weight="800" fill="#ffffff" textLength="600" lengthAdjust="spacingAndGlyphs">dean<tspan fill="#b9e07a">&amp;</tspan>david</text>
+  <rect x="190" y="160" width="260" height="2" fill="#b9e07a" opacity=".8"/>
+  <text x="320" y="200" text-anchor="middle"
+        font-family="'Outfit', 'Helvetica Neue', Arial, sans-serif"
+        font-size="30" font-weight="600" fill="#ffffff" textLength="250" lengthAdjust="spacing">CATERING</text>
+</svg>
