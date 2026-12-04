@@ -78,39 +78,52 @@ window.PRODUKTE = [
 
   /* ================= BOWLS ================= */
   {
-    id: 'veggie-buddha-bowl', kategorie: 'bowls', typ: 'bowl', name: 'Veggie Buddha Bowl',
+    id: 'veggie-buddha-bowl', kategorie: 'bowls', typ: 'bowl', foto: true, name: 'Veggie Buddha Bowl',
     beschreibung: 'Gegrilltes Gemüse, Süßkartoffel, Rote Bete, Edamame und Walnüsse auf warmem Quinoa & Vollkornreis mit frischem Salat.',
     basis: 'quinoareis', zutaten: ['gemuese', 'suesskartoffel', 'rotebete', 'edamame', 'walnuesse', 'salat', 'sojasesam'],
     merkmale: ['vegetarisch'], preis: null,
   },
   {
-    id: 'vegan-falafel-bowl', kategorie: 'bowls', typ: 'bowl', name: 'Vegan Falafel Bowl',
+    id: 'vegan-falafel-bowl', kategorie: 'bowls', typ: 'bowl', foto: true, name: 'Vegan Falafel Bowl',
     beschreibung: 'Falafel, cremiger Hummus, Granatapfelkerne, Rote Bete, Gurken, Karotten und Minze auf warmem Quinoa & Vollkornreis.',
     basis: 'quinoareis', zutaten: ['falafel', 'hummus', 'granatapfel', 'rotebete', 'gurke', 'karotte', 'minze', 'salat', 'lemonherbs'],
     merkmale: ['vegan'], preis: null,
   },
   {
-    id: 'japanese-beef-bowl', kategorie: 'bowls', typ: 'bowl', name: 'Japanese Beef Bowl',
+    id: 'japanese-beef-bowl', kategorie: 'bowls', typ: 'bowl', foto: true, name: 'Japanese Beef Bowl',
     beschreibung: 'Frisch gegrilltes Weiderind, Rotkohl, Gurken, Mango, Miso Mayo, geröstete Erdnüsse und Koriander auf Jasmin-Duftreis.',
     basis: 'reis', zutaten: ['rind', 'rotkohl', 'gurke', 'mango', 'misomayo', 'erdnuesse', 'koriander', 'salat', 'spicyginger'],
     preis: null,
   },
   {
-    id: 'crunchy-chicken-bowl', kategorie: 'bowls', typ: 'bowl', name: 'Crunchy Chicken Bowl',
+    id: 'crunchy-chicken-bowl', kategorie: 'bowls', typ: 'bowl', foto: true, name: 'Crunchy Chicken Bowl',
     beschreibung: 'Gegrillte Hähnchen-Filetstreifen, Edamame, Kirschtomaten, Mango, Granatapfelkerne und Crunchy Onions auf Quinoa & Vollkornreis.',
     basis: 'quinoareis', zutaten: ['haehnchen', 'edamame', 'tomate', 'mango', 'granatapfel', 'roestzwiebeln', 'salat', 'sojasesam'],
     preis: null,
   },
   {
-    id: 'chicken-teriyaki-bowl', kategorie: 'bowls', typ: 'bowl', name: 'Chicken Teriyaki Bowl',
+    id: 'chicken-teriyaki-bowl', kategorie: 'bowls', typ: 'bowl', foto: true, name: 'Chicken Teriyaki Bowl',
     beschreibung: 'Gegrillte Hähnchen-Filetstreifen, Rotkohl, Kirschtomaten, Gurken, Frühlingszwiebeln, Sesam und Limette auf Jasmin-Duftreis.',
     basis: 'reis', zutaten: ['haehnchen', 'rotkohl', 'tomate', 'gurke', 'fruehlingszwiebel', 'sesam', 'limette', 'teriyaki'],
     preis: null,
   },
   {
-    id: 'avocado-chicken-bowl', kategorie: 'bowls', typ: 'bowl', name: 'Avocado Chicken Bowl',
+    id: 'avocado-chicken-bowl', kategorie: 'bowls', typ: 'bowl', foto: true, name: 'Avocado Chicken Bowl',
     beschreibung: 'Frisch gegrilltes Hähnchen-Filet, Avocado, Paprika, Kirschtomaten, Koriander, Frühlingszwiebeln und Limette auf Quinoa & Vollkornreis.',
     basis: 'quinoareis', zutaten: ['haehnchen', 'avocado', 'paprika', 'tomate', 'koriander', 'fruehlingszwiebel', 'limette', 'salat', 'lemonherbs'],
+    preis: null,
+  },
+  // ⚠ Die nächsten zwei Bowls stammen aus der Bild-Collage – Zutaten & Text bitte mit der echten Karte prüfen
+  {
+    id: 'salmon-avocado-bowl', kategorie: 'bowls', typ: 'bowl', foto: true, name: 'Salmon Avocado Bowl',
+    beschreibung: 'Räucherlachs, Avocado, Edamame, Rote Bete, Crunchy Onions, Sesam und Koriander auf Quinoa & Vollkornreis mit frischem Salat.',
+    basis: 'quinoareis', zutaten: ['lachs', 'avocado', 'edamame', 'rotebete', 'roestzwiebeln', 'sesam', 'koriander', 'salat', 'sojasesam'],
+    preis: null,
+  },
+  {
+    id: 'california-poke-bowl', kategorie: 'bowls', typ: 'bowl', foto: true, name: 'California Poke Bowl',
+    beschreibung: 'Lachs, Avocado, Mango, Gurke, Frühlingszwiebeln, Crunchy Onions und Sesam auf Jasmin-Duftreis mit Miso Mayo und Spicy Ginger Sauce.',
+    basis: 'reis', zutaten: ['lachs', 'avocado', 'mango', 'gurke', 'fruehlingszwiebel', 'roestzwiebeln', 'sesam', 'misomayo', 'spicyginger'],
     preis: null,
   },
 

@@ -431,16 +431,19 @@
     const n = items.length;
     const viel = n > 8;
     const ES = p.foto ? 1 : viel ? 1.35 : 1.55;
-    const CX = 300, CY = 216, RX = p.foto ? 216 : 196, RY = viel ? 168 : 160;
+    const CX = 300, CY = p.foto ? 203 : 216;
+    const RX = p.foto ? (viel ? 238 : 216) : 196, RY = p.foto ? (n > 7 ? 164 : 152) : viel ? 168 : 160;
+    // Fotos: bei gerader Anzahl um einen halben Schritt drehen, damit unten mittig keine Zutat am Hinweis klebt
+    const dreh = p.foto && n % 2 === 0 ? 180 / n : 0;
     const slots = [[-84, -6], [-30, -14], [30, -14], [86, -6], [-58, 12], [0, 14], [58, 12], [0, -2], [-104, 4], [104, 4]];
 
     const ings = items.map((k, i) => {
       const z = Z[k];
-      const a = rad(-90 + (i * 360) / n);
+      const a = rad(-90 + dreh + (i * 360) / n);
       const ex = CX + Math.cos(a) * RX, ey = CY + Math.sin(a) * RY;
       const d = (0.04 * i).toFixed(2);
-      const FS = n > 7 ? 92 : 108; // Fotogröße: bei vielen Zutaten etwas kleiner
-      const label = lbl(z.name, p.foto ? FS * 0.6 + 6 : 50, ES);
+      const FS = viel ? 88 : n > 7 ? 96 : 108; // Fotogröße: bei vielen Zutaten etwas kleiner
+      const label = p.foto ? lbl(z.name, FS * 0.58 + 6, 1, viel ? 15.5 : 17) : lbl(z.name, 50, ES);
       if (p.foto) {
         const ha = rad((i * 360) / Math.max(1, n - 1));
         const hx = i ? 300 + Math.cos(ha) * 70 : 300, hy = i ? 222 + Math.sin(ha) * 70 : 222;

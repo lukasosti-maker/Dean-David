@@ -90,16 +90,16 @@ Prompt dafür:
 Tipps:
 - **Ein Gericht pro Bild** statt mehrere auf einem Bild: dann ist jedes Teil größer und schärfer.
 - Bei weißen Zutaten (Feta, Ziegenkäse, Parmesan) hilft ein etwas dunklerer Untergrund.
+- **Noch besser:** ein Blatt mit allen Zutaten einzeln (je eine Portion, weißer Hintergrund, mit Abstand zueinander) + pro Gericht nur noch das fertige Gericht. Die Zutaten werden dann für alle Gerichte wiederverwendet.
 - Bilder einfach hier im Chat hochladen.
 
 Claude speichert die Bilder als `.webp` (viel kleiner als PNG, lädt schneller).
 
 ## Komplette Liste aller Bilder
 
-Insgesamt sind es 111 Bilder. ✅ = schon da (alle 7 Salate sind fertig). Die Zahl in Klammern sagt, in wie vielen Gerichten das
-Bild vorkommt. Mit den häufigsten anzufangen lohnt sich am meisten.
+Insgesamt sind es 113 Bilder, davon sind **66 schon da** (abgehakt). Die Zahl in Klammern sagt, in wie vielen Gerichten das Bild vorkommt.
 
-### Ganze Gerichte (26)
+### Ganze Gerichte (28)
 
 - [x] `gerichte/falafel-tahini-salad`: Falafel Tahini Salad
 - [x] `gerichte/avocado-halloumi-salad`: Avocado Halloumi Salad
@@ -108,12 +108,14 @@ Bild vorkommt. Mit den häufigsten anzufangen lohnt sich am meisten.
 - [x] `gerichte/chicken-vitality-salad`: Chicken Vitality Salad
 - [x] `gerichte/big-easy-beef-salad`: Big Easy Beef Salad
 - [x] `gerichte/salmon-spring-salad`: Salmon Spring Salad
-- [ ] `gerichte/veggie-buddha-bowl`: Veggie Buddha Bowl
-- [ ] `gerichte/vegan-falafel-bowl`: Vegan Falafel Bowl
-- [ ] `gerichte/japanese-beef-bowl`: Japanese Beef Bowl
-- [ ] `gerichte/crunchy-chicken-bowl`: Crunchy Chicken Bowl
-- [ ] `gerichte/chicken-teriyaki-bowl`: Chicken Teriyaki Bowl
-- [ ] `gerichte/avocado-chicken-bowl`: Avocado Chicken Bowl
+- [x] `gerichte/veggie-buddha-bowl`: Veggie Buddha Bowl
+- [x] `gerichte/vegan-falafel-bowl`: Vegan Falafel Bowl
+- [x] `gerichte/japanese-beef-bowl`: Japanese Beef Bowl
+- [x] `gerichte/crunchy-chicken-bowl`: Crunchy Chicken Bowl
+- [x] `gerichte/chicken-teriyaki-bowl`: Chicken Teriyaki Bowl
+- [x] `gerichte/avocado-chicken-bowl`: Avocado Chicken Bowl
+- [x] `gerichte/salmon-avocado-bowl`: Salmon Avocado Bowl
+- [x] `gerichte/california-poke-bowl`: California Poke Bowl
 - [ ] `gerichte/yellow-avocado-curry`: Yellow Avocado Curry
 - [ ] `gerichte/red-thai-chicken-curry`: Red Thai Chicken Curry
 - [ ] `gerichte/caesar-chicken-wrap`: Caesar Chicken Wrap
@@ -130,35 +132,39 @@ Bild vorkommt. Mit den häufigsten anzufangen lohnt sich am meisten.
 
 ### Schale & Tortilla (2)
 
-- [x] `schalen/weiss`: leere weiße Schale (15)
+- [x] `schalen/weiss`: leere Schale (17)
 - [ ] `schalen/tortilla`: flache Tortilla (5)
 
-### Zutaten, von oben (59)
+### Zutaten (59)
 
-- [x] `zutaten/salat`: Salat (15)
+- [x] `zutaten/salat`: Salat (16)
+- [x] `zutaten/gurke`: Gurke (9)
 - [x] `zutaten/tomate`: Kirschtomaten (9)
-- [x] `zutaten/gurke`: Gurke (8)
 - [x] `zutaten/haehnchen`: Hähnchen (8)
+- [x] `zutaten/avocado`: Avocado (6)
+- [x] `zutaten/edamame`: Edamame (6)
+- [x] `zutaten/reis`: Jasmin-Duftreis (6)
 - [x] `zutaten/granatapfel`: Granatapfelkerne (5)
 - [x] `zutaten/minze`: Minze (5)
-- [x] `zutaten/edamame`: Edamame (5)
-- [ ] `zutaten/reis`: Jasmin-Duftreis (5)
-- [ ] `zutaten/rotkohl`: Rotkohl (5)
-- [x] `zutaten/avocado`: Avocado (4)
+- [x] `zutaten/quinoareis`: Quinoa & Vollkornreis (5)
+- [x] `zutaten/rotkohl`: Rotkohl (5)
+- [x] `zutaten/koriander`: Koriander (5)
+- [x] `zutaten/sesam`: Sesam (5)
+- [x] `zutaten/rotebete`: Rote Bete (4)
 - [x] `zutaten/honigsenf`: Honey Mustard Dressing (4)
 - [x] `zutaten/paprika`: Paprika (4)
-- [ ] `zutaten/quinoareis`: Quinoa & Vollkornreis (4)
-- [ ] `zutaten/koriander`: Koriander (4)
+- [x] `zutaten/fruehlingszwiebel`: Frühlingszwiebeln (4)
+- [x] `zutaten/roestzwiebeln`: Crunchy Onions (4)
 - [x] `zutaten/falafel`: Falafel (3)
 - [x] `zutaten/hummus`: Hummus (3)
-- [x] `zutaten/rotebete`: Rote Bete (3)
 - [x] `zutaten/walnuesse`: Walnüsse (3)
 - [x] `zutaten/ei`: Ei (3)
 - [x] `zutaten/karotte`: Karotten (3)
-- [x] `zutaten/fruehlingszwiebel`: Frühlingszwiebeln (3)
-- [ ] `zutaten/gemuese`: Gegrilltes Gemüse (3)
-- [ ] `zutaten/sesam`: Sesam (3)
-- [ ] `zutaten/rucola`: Rucola (3)
+- [x] `zutaten/lachs`: Räucherlachs (3)
+- [x] `zutaten/gemuese`: Gegrilltes Gemüse (3)
+- [x] `zutaten/sojasesam`: Soja Sesam Sauce (3)
+- [x] `zutaten/mango`: Mango (3)
+- [x] `zutaten/rucola`: Rucola (3)
 - [ ] `zutaten/frischkaese`: Frischkäse (3)
 - [x] `zutaten/suesskartoffel`: Süßkartoffel (2)
 - [x] `zutaten/croutons`: Croûtons (2)
@@ -171,21 +177,17 @@ Bild vorkommt. Mit den häufigsten anzufangen lohnt sich am meisten.
 - [x] `zutaten/kresse`: Kresse (2)
 - [x] `zutaten/rind`: Weiderind (2)
 - [x] `zutaten/erdnuesse`: Erdnüsse (2)
-- [ ] `zutaten/sojasesam`: Soja Sesam Sauce (2)
-- [ ] `zutaten/lemonherbs`: Lemon Herbs Sauce (2)
-- [ ] `zutaten/mango`: Mango (2)
-- [ ] `zutaten/roestzwiebeln`: Crunchy Onions (2)
-- [ ] `zutaten/limette`: Limette (2)
-- [ ] `zutaten/teriyaki`: Teriyaki Sauce (2)
-- [ ] `zutaten/spinat`: Babyspinat (2)
+- [x] `zutaten/lemonherbs`: Lemon Herbs Sauce (2)
+- [x] `zutaten/misomayo`: Miso Mayo (2)
+- [x] `zutaten/spicyginger`: Spicy Ginger Sauce (2)
+- [x] `zutaten/limette`: Limette (2)
+- [x] `zutaten/teriyaki`: Teriyaki Sauce (2)
+- [x] `zutaten/spinat`: Babyspinat (2)
 - [x] `zutaten/tahini`: Tahini Lemon Dressing (1)
 - [x] `zutaten/halloumi`: Halloumi (1)
 - [x] `zutaten/rucoladressing`: Rucola Dressing (1)
 - [x] `zutaten/balsamico`: Balsamico Dressing (1)
-- [x] `zutaten/lachs`: Räucherlachs (1)
 - [x] `zutaten/kartoffeln`: Roast Potatoes (1)
-- [ ] `zutaten/misomayo`: Miso Mayo (1)
-- [ ] `zutaten/spicyginger`: Spicy Ginger Sauce (1)
 - [ ] `zutaten/mangokokos`: Mango Kokos Sauce (1)
 - [ ] `zutaten/redthai`: Red Thai Sauce (1)
 - [ ] `zutaten/datteln`: Datteln (1)
@@ -199,12 +201,12 @@ Bild vorkommt. Mit den häufigsten anzufangen lohnt sich am meisten.
 
 - [ ] `schichten/tomate`: Strauchtomaten (5)
 - [ ] `schichten/spinat`: Babyspinat (4)
-- [ ] `schichten/fladen_unten`: Flatbread (untere Hälfte) (3)
+- [ ] `schichten/fladen_unten`: Flatbread (3)
 - [ ] `schichten/frischkaese`: Frischkäse (3)
-- [ ] `schichten/fladen_oben`: Flatbread (obere Hälfte) (3)
+- [ ] `schichten/fladen_oben`: Flatbread (3)
 - [ ] `schichten/avocado`: Avocado (3)
-- [ ] `schichten/brot_unten`: Sandwichbrot (untere Hälfte) (3)
-- [ ] `schichten/brot_oben`: Sandwichbrot (obere Hälfte) (3)
+- [ ] `schichten/brot_unten`: Sandwichbrot (3)
+- [ ] `schichten/brot_oben`: Sandwichbrot (3)
 - [ ] `schichten/haehnchen`: Hähnchen-Filet (2)
 - [ ] `schichten/mozzarella`: Mozzarella (2)
 - [ ] `schichten/kresse`: Kresse (2)
