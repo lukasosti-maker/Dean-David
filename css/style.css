@@ -268,6 +268,48 @@ h1, h2, h3 { font-family: 'Outfit', 'Inter', sans-serif; line-height: 1.15; lett
 .is-open .food .sw-schatten { opacity: 0; }
 
 /* ---------- So funktioniert's ---------- */
+/* ---------- Mengenrechner ---------- */
+.hero-rechner { display: inline-block; margin-top: 18px; color: rgba(255, 255, 255, .85); text-decoration: none; font-size: .98rem; }
+.hero-rechner strong { color: var(--gruen-hell); margin-left: 4px; }
+.hero-rechner:hover strong { text-decoration: underline; }
+.rechner { padding: 80px 0 40px; }
+.rechner-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 28px; align-items: start; }
+.rechner-eingabe { display: grid; gap: 22px; }
+.rechner-eingabe fieldset { border: 0; padding: 0; margin: 0; }
+.r-personen { display: flex; align-items: center; gap: 14px; }
+.r-personen input[type="range"] { flex: 1; accent-color: var(--gruen); height: 28px; }
+.r-personen input[type="number"] { width: 92px; font-size: 1.3rem; font-weight: 700; text-align: center; }
+.r-anlaesse { display: grid; gap: 10px; }
+.r-anlass { display: block; cursor: pointer; }
+.r-anlass input { position: absolute; opacity: 0; }
+.r-anlass span { display: flex; flex-direction: column; padding: 12px 16px; border: 2px solid var(--linie); border-radius: 14px; transition: border-color .15s, background .15s; }
+.r-anlass small { color: var(--grau); font-size: .86rem; }
+.r-anlass input:checked + span { border-color: var(--gruen); background: #eef7ee; }
+.r-anlass input:focus-visible + span { outline: 2px solid var(--gruen); outline-offset: 2px; }
+.r-zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.r-schalter { display: grid; gap: 8px; font-size: .95rem; }
+.r-schalter input { accent-color: var(--gruen); width: 18px; height: 18px; vertical-align: -3px; margin-right: 6px; }
+.rechner-ergebnis h4 { margin: 20px 0 8px; font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--gruen); }
+.r-titel { margin: 0 0 14px; color: var(--grau); }
+.r-titel strong { color: var(--tinte); }
+.r-zahlen { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 10px; }
+@media (max-width: 480px) { .r-zahlen div { padding: 12px; } .r-zahlen strong { font-size: 1.7rem; } .r-zahlen span { font-size: .78rem; display: block; line-height: 1.3; } }
+.r-zahlen div { background: var(--wald); color: #fff; border-radius: 16px; padding: 14px 16px; }
+.r-zahlen strong { display: block; font-family: 'Outfit', sans-serif; font-size: 2.1rem; line-height: 1; color: var(--gruen-hell); }
+.r-zahlen span { font-size: .85rem; opacity: .9; }
+.r-liste { list-style: none; margin: 0; padding: 0; }
+.r-liste li { display: flex; align-items: center; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--linie); }
+.r-liste li:last-child { border-bottom: 0; }
+.r-bild { flex: 0 0 56px; height: 44px; display: grid; place-items: center; }
+.r-bild svg { width: 56px; height: 44px; }
+.r-bild-leer { width: 40px; height: 40px; flex-basis: 40px; margin: 0 8px; border-radius: 50%; background: #f3e9d6; color: #a27c43; font-weight: 700; font-family: 'Outfit', sans-serif; }
+.r-name { flex: 1; font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.r-name .merkmal { font-size: .7rem; }
+.r-menge { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--wald); }
+.r-fuss { margin-top: 20px; display: grid; gap: 10px; }
+.r-hinweis { margin: 0; font-size: .85rem; color: var(--grau); }
+@media (max-width: 860px) { .rechner-grid { grid-template-columns: 1fr; } }
+
 .ablauf { background: var(--wald); color: #fff; padding: 80px 0; }
 .ablauf h2 { font-size: clamp(2rem, 4.5vw, 2.8rem); margin: 0 0 36px; text-align: center; }
 .schritte { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 20px; counter-reset: s; }

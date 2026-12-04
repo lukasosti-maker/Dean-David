@@ -21,6 +21,7 @@ Live ansehen (wenn GitHub Pages aktiviert ist): https://lukasosti-maker.github.i
 - **Echte Fotos statt Zeichnungen:** siehe `BILDER-ANLEITUNG.md`. Fehlt ein Bild, zeigt die Seite automatisch die Zeichnung.
 - **Logo:** `assets/logo.svg` ist ein Platzhalter – einfach durch die offizielle Datei ersetzen (gleicher Name).
 - **Hintergrundfoto:** ein Foto als `assets/hero.jpg` hochladen – es erscheint automatisch hinter dem Logo.
+- **Mengenrechner:** Faustregeln (Portionen pro Person je Anlass) oben in `js/produkte.js` unter `RECHNER` – aktuell Platzhalter, bitte abstimmen.
 - **E-Mail / Telefon / Adresse:** oben in `js/produkte.js` unter `EINSTELLUNGEN`.
 
 ## Noch offen

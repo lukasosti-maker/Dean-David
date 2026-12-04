@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=202612041149">
+  <link rel="stylesheet" href="css/style.css?v=202612041341">
 </head>
 <body>
 
@@ -23,7 +23,7 @@
         <span></span><span></span><span></span>
       </button>
       <nav class="nav-links" id="nav-links" aria-label="Hauptmenü">
-        <ul><li><a href="#angebot">Speisekarte</a></li><li><a href="#ablauf">So geht's</a></li><li><a href="#anfrage">Kontakt</a></li></ul>
+        <ul><li><a href="#angebot">Speisekarte</a></li><li><a href="#rechner">Mengenrechner</a></li><li><a href="#ablauf">So geht's</a></li><li><a href="#anfrage">Kontakt</a></li></ul>
         <a class="btn btn-hell btn-klein" href="#anfrage">Catering anfragen <span class="anfrage-zahl" hidden>0</span></a>
       </nav>
     </div>
@@ -43,6 +43,7 @@
           <a class="btn btn-hell" href="#angebot">Zum Angebot</a>
           <a class="btn btn-rand" href="#anfrage">Catering anfragen</a>
         </div>
+        <a class="hero-rechner" href="#rechner">Wie viel brauche ich? <strong>Zum Mengenrechner →</strong></a>
         <nav class="kacheln" id="kategorie-kacheln" aria-label="Kategorien"></nav>
       </div>
 
@@ -50,6 +51,41 @@
         Entdecken
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
       </a>
+    </section>
+
+    <!-- ===================== Mengenrechner ===================== -->
+    <section class="rechner" id="rechner" aria-labelledby="h-rechner">
+      <div class="wrap">
+        <div class="kat-kopf reveal">
+          <p class="eyebrow">Mengenrechner</p>
+          <h2 id="h-rechner">Wie viel brauche ich?</h2>
+          <p class="lead">Personen und Anlass eingeben – du bekommst sofort einen Vorschlag, den du mit einem Klick in deine Anfrage übernehmen kannst.</p>
+        </div>
+        <div class="rechner-grid">
+          <form class="box rechner-eingabe reveal" id="rechner-form" novalidate>
+            <div class="feld">
+              <label for="r-personen">Wie viele Personen?</label>
+              <div class="r-personen">
+                <input type="range" id="r-personen-regler" min="5" max="150" step="1" aria-label="Personen (Regler)">
+                <input type="number" id="r-personen" name="personen" min="1" max="999" inputmode="numeric">
+              </div>
+            </div>
+            <fieldset class="feld">
+              <legend>Anlass</legend>
+              <div class="r-anlaesse" id="r-anlaesse"></div>
+            </fieldset>
+            <div class="r-zwei">
+              <div class="feld"><label for="r-veg">Davon vegetarisch</label><input type="number" id="r-veg" name="veg" min="0" value="0" inputmode="numeric"></div>
+              <div class="feld"><label for="r-vegan">Davon vegan</label><input type="number" id="r-vegan" name="vegan" min="0" value="0" inputmode="numeric"></div>
+            </div>
+            <div class="r-schalter">
+              <label><input type="checkbox" id="r-sweets" checked> Sweets dazu</label>
+              <label><input type="checkbox" id="r-puffer"> Etwas mehr einplanen (+10&nbsp;%)</label>
+            </div>
+          </form>
+          <div class="box rechner-ergebnis reveal" id="rechner-ergebnis" aria-live="polite"></div>
+        </div>
+      </div>
     </section>
 
     <!-- ===================== Angebot ===================== -->
@@ -163,8 +199,8 @@
 
   <div id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/produkte.js?v=202612041149"></script>
-  <script src="js/food.js?v=202612041149"></script>
-  <script src="js/main.js?v=202612041149"></script>
+  <script src="js/produkte.js?v=202612041341"></script>
+  <script src="js/food.js?v=202612041341"></script>
+  <script src="js/main.js?v=202612041341"></script>
 </body>
 </html>

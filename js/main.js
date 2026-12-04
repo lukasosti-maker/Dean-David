@@ -167,6 +167,111 @@
   });
   zeigeAuswahl();
 
+  /* ---------- Mengenrechner ---------- */
+  const R = window.RECHNER;
+  const GRUPPEN = {
+    schale: { name: 'Salate & Bowls', kats: ['salate', 'bowls', 'curries'] },
+    hand: { name: 'Wraps & Sandwiches', kats: ['wraps', 'flatbreads', 'sandwiches'] },
+    sweets: { name: 'Sweets', kats: ['sweets'] },
+  };
+  const hat = (p, m) => (p.merkmale || []).includes(m);
+  const istVeg = (p) => hat(p, 'vegetarisch') || hat(p, 'vegan');
+  // Produkte einer Gruppe abwechselnd aus den Kategorien (Salat, Bowl, Salat, Bowl …), warme Gerichte zuletzt
+  function pool(kats) {
+    const listen = kats.map((k) => P.filter((p) => p.kategorie === k));
+    const out = [];
+    for (let i = 0; listen.some((l) => l[i]); i++) listen.forEach((l) => l[i] && out.push(l[i]));
+    const spaeter = (p) => (hat(p, 'warm') || hat(p, 'scharf') || p.kategorie === 'curries' ? 1 : 0);
+    return out.sort((a, b) => spaeter(a) - spaeter(b));
+  }
+  // n Portionen gleichmäßig auf ein paar Gerichte verteilen
+  function verteile(n, kandidaten, ziel, proGericht) {
+    if (n <= 0 || !kandidaten.length) return;
+    // Gerichte, die noch nicht im Vorschlag sind, kommen zuerst – für mehr Abwechslung
+    kandidaten = kandidaten.filter((p) => !ziel.has(p.id)).concat(kandidaten.filter((p) => ziel.has(p.id)));
+    const k = Math.max(1, Math.min(kandidaten.length, 4, Math.ceil(n / proGericht)));
+    for (let i = 0; i < k; i++) {
+      const m = Math.floor(n / k) + (i < n % k ? 1 : 0);
+      if (m) ziel.set(kandidaten[i].id, (ziel.get(kandidaten[i].id) || 0) + m);
+    }
+  }
+  function berechne(e) {
+    const a = R.anlaesse.find((x) => x.id === e.anlass) || R.anlaesse[0];
+    const faktor = e.puffer ? 1 + R.puffer : 1;
+    const ergebnis = [];
+    for (const [g, def] of Object.entries(GRUPPEN)) {
+      if (g === 'sweets' && !e.sweets) continue;
+      const gesamt = Math.ceil(e.personen * a[g] * faktor);
+      if (!gesamt) continue;
+      const alle = pool(def.kats);
+      const vegan = Math.min(gesamt, Math.ceil(gesamt * e.vegan / e.personen));
+      const veg = Math.min(gesamt - vegan, Math.ceil(gesamt * e.veg / e.personen));
+      const rest = gesamt - vegan - veg;
+      const posten = new Map();
+      const proGericht = g === 'sweets' ? 8 : 6;
+      const veganPool = alle.filter((p) => hat(p, 'vegan'));
+      const vegPool = alle.filter((p) => hat(p, 'vegetarisch')).concat(veganPool);
+      verteile(vegan, veganPool.length ? veganPool : vegPool, posten, proGericht);
+      verteile(veg, vegPool, posten, proGericht);
+      // Alle anderen: erst die Gerichte mit Fleisch/Fisch, dann der Rest – für Abwechslung
+      verteile(rest, alle.filter((p) => !istVeg(p)).concat(alle.filter(istVeg)), posten, proGericht);
+      ergebnis.push({ gruppe: def.name, gesamt, posten: [...posten] });
+    }
+    return { anlass: a, ergebnis };
+  }
+
+  const rf = $('#rechner-form');
+  const rIn = { personen: $('#r-personen'), regler: $('#r-personen-regler'), veg: $('#r-veg'), vegan: $('#r-vegan'), sweets: $('#r-sweets'), puffer: $('#r-puffer') };
+  $('#r-anlaesse').innerHTML = R.anlaesse.map((a, i) => `
+    <label class="r-anlass"><input type="radio" name="anlass" value="${esc(a.id)}"${i ? '' : ' checked'}>
+      <span><strong>${esc(a.name)}</strong><small>${esc(a.text)}</small></span></label>`).join('');
+  rIn.personen.value = rIn.regler.value = R.startPersonen;
+
+  const zahl = (el, min, max) => Math.min(max, Math.max(min, parseInt(el.value, 10) || 0));
+  let letzterVorschlag = null;
+
+  function zeigeRechner() {
+    const personen = Math.max(1, zahl(rIn.personen, 1, 999));
+    const vegan = zahl(rIn.vegan, 0, personen);
+    const veg = zahl(rIn.veg, 0, personen - vegan);
+    const e = { personen, vegan, veg, anlass: (rf.anlass.value || R.anlaesse[0].id), sweets: rIn.sweets.checked, puffer: rIn.puffer.checked };
+    const { anlass, ergebnis } = berechne(e);
+    letzterVorschlag = { personen, ergebnis };
+    const bild = (p) => p.typ === 'einfach'
+      ? `<span class="r-bild r-bild-leer" aria-hidden="true">${esc(p.name.charAt(0))}</span>`
+      : `<span class="r-bild" aria-hidden="true">${Food.render(p, { deko: true, crop: true })}</span>`;
+    const summe = ergebnis.reduce((a, g) => a + g.gesamt, 0);
+    $('#rechner-ergebnis').innerHTML = `
+      <p class="r-titel">Unser Vorschlag für <strong>${personen} ${personen === 1 ? 'Person' : 'Personen'}</strong> · ${esc(anlass.name)}</p>
+      <div class="r-zahlen">${ergebnis.map((g) => `<div><strong>${g.gesamt}</strong><span>${esc(g.gruppe)}</span></div>`).join('')}</div>
+      ${ergebnis.map((g) => `
+        <h4>${esc(g.gruppe)}</h4>
+        <ul class="r-liste">${g.posten.map(([id, m]) => `
+          <li>${bild(byId[id])}<span class="r-name">${esc(byId[id].name)}${badges(byId[id])}</span><span class="r-menge">${m}×</span></li>`).join('')}
+        </ul>`).join('')}
+      <div class="r-fuss">
+        <button type="button" class="btn" id="r-uebernehmen">Vorschlag übernehmen (${summe} Portionen)</button>
+        <p class="r-hinweis">Das ist eine Faustregel. Gerichte und Mengen kannst du danach in der Anfrage noch ändern – wir beraten dich auch gern persönlich.</p>
+      </div>`;
+  }
+
+  rIn.regler.addEventListener('input', () => { rIn.personen.value = rIn.regler.value; zeigeRechner(); });
+  rf.addEventListener('input', (ev) => {
+    if (ev.target === rIn.regler) return;
+    if (ev.target === rIn.personen) rIn.regler.value = Math.min(150, Math.max(5, zahl(rIn.personen, 1, 999)));
+    zeigeRechner();
+  });
+  rf.addEventListener('submit', (ev) => ev.preventDefault());
+  $('#rechner-ergebnis').addEventListener('click', (ev) => {
+    if (!ev.target.closest('#r-uebernehmen') || !letzterVorschlag) return;
+    let n = 0;
+    letzterVorschlag.ergebnis.forEach((g) => g.posten.forEach(([id, m]) => { auswahl.set(id, (auswahl.get(id) || 0) + m); n += m; }));
+    $('#f-personen').value = letzterVorschlag.personen;
+    zeigeAuswahl();
+    toast(`${n} Portionen für ${letzterVorschlag.personen} Personen übernommen`);
+  });
+  zeigeRechner();
+
   /* ---------- Kleine Meldung unten ---------- */
   let toastTimer;
   function toast(text) {

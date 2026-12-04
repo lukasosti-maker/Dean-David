@@ -21,6 +21,23 @@ window.EINSTELLUNGEN = {
   ort: 'Musterstraße 1, 00000 Musterstadt', // ← Platzhalter
 };
 
+/* ---------- Mengenrechner ----------
+   ⚠ FAUSTREGELN = PLATZHALTER – bitte mit deinem Dad abstimmen!
+   Die Zahlen bedeuten: Portionen pro Person.
+     schale = Salate, Bowls & Curries
+     hand   = Wraps, Flatbreads & Sandwiches
+     sweets = Sweets
+   Beispiel: 20 Personen × 0.6 = 12 Salate & Bowls.                     */
+window.RECHNER = {
+  anlaesse: [
+    { id: 'mittag',  name: 'Mittagessen',     text: 'Eine richtige Mahlzeit pro Person', schale: 0.6,  hand: 0.5, sweets: 0.5 },
+    { id: 'meeting', name: 'Meeting & Snack', text: 'Kleine Stärkung zwischendurch',     schale: 0.25, hand: 0.6, sweets: 0.5 },
+    { id: 'event',   name: 'Buffet & Event',  text: 'Viel Abwechslung für längere Feiern', schale: 0.6, hand: 0.7, sweets: 0.75 },
+  ],
+  puffer: 0.1,          // "Etwas mehr einplanen" = +10 %
+  startPersonen: 20,
+};
+
 window.KATEGORIEN = [
   { id: 'salate', name: 'Salate', untertitel: 'Frisch. Lecker. Gesund.', text: 'Knackige Salate mit hausgemachten Dressings – alle mit knusprigem Landbrot.' },
   { id: 'bowls', name: 'Bowls', untertitel: 'Warm & kalt', text: 'Sättigende Bowls auf Jasmin-Duftreis oder Quinoa & Vollkornreis.' },
