@@ -39,13 +39,13 @@ window.RECHNER = {
 };
 
 window.KATEGORIEN = [
-  { id: 'salate', name: 'Salate', untertitel: 'Frisch. Lecker. Gesund.', text: 'Knackige Salate mit hausgemachten Dressings – alle mit knusprigem Landbrot.' },
-  { id: 'bowls', name: 'Bowls', untertitel: 'Warm & kalt', text: 'Sättigende Bowls auf Jasmin-Duftreis oder Quinoa & Vollkornreis.' },
-  { id: 'curries', name: 'Curries', untertitel: 'Warm & würzig', text: 'Cremige Currys mit frischem Gemüse und Jasmin-Duftreis.' },
-  { id: 'wraps', name: 'Wraps', untertitel: 'Handgedreht & frisch gegrillt', text: 'Handlich und sauber zu essen – ideal für Meetings und Events.' },
-  { id: 'flatbreads', name: 'Flatbreads', untertitel: 'Frisch gegrillt', text: 'Knusprig gegrilltes Flatbread, großzügig belegt.' },
-  { id: 'sandwiches', name: 'Sandwiches', untertitel: 'Frisch gegrillt', text: 'Gegrilltes Sandwichbrot mit frischen Zutaten.' },
-  { id: 'sweets', name: 'Sweets', untertitel: 'Für den süßen Moment', text: 'Kuchen, Muffins, Bowls und Gebäck – perfekt zum Kaffee.' },
+  { id: 'salate', station: 'Salad Bar', name: 'Salate', untertitel: 'Frisch. Lecker. Gesund.', text: 'Knackige Salate mit hausgemachten Dressings – alle mit knusprigem Landbrot.' },
+  { id: 'bowls', station: 'Bowl Station', name: 'Bowls', untertitel: 'Warm & kalt', text: 'Sättigende Bowls auf Jasmin-Duftreis oder Quinoa & Vollkornreis.' },
+  { id: 'curries', station: 'Curry Kitchen', name: 'Curries', untertitel: 'Warm & würzig', text: 'Cremige Currys mit frischem Gemüse und Jasmin-Duftreis.' },
+  { id: 'wraps', station: 'Wrap Station', name: 'Wraps', untertitel: 'Handgedreht & frisch gegrillt', text: 'Handlich und sauber zu essen – ideal für Meetings und Events.' },
+  { id: 'flatbreads', station: 'Flatbread Station', name: 'Flatbreads', untertitel: 'Frisch gegrillt', text: 'Knusprig gegrilltes Flatbread, großzügig belegt.' },
+  { id: 'sandwiches', station: 'Sandwich Corner', name: 'Sandwiches', untertitel: 'Frisch gegrillt', text: 'Gegrilltes Sandwichbrot mit frischen Zutaten.' },
+  { id: 'sweets', station: 'Sweet Corner', name: 'Sweets', untertitel: 'Für den süßen Moment', text: 'Kuchen, Muffins, Bowls und Gebäck – perfekt zum Kaffee.' },
 ];
 
 window.PRODUKTE = [

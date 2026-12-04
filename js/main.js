@@ -19,27 +19,21 @@
     sandwich: ['Antippen: Sandwich zerlegen', 'Nochmal tippen: zusammenklappen'],
   };
 
-  /* ---------- Hero: Deko im Hintergrund + Kategorie-Kacheln ---------- */
+  /* ---------- Hero: Kacheln zu den Stationen ---------- */
   const animiert = (p) => p.typ !== 'einfach';
   const first = (kat) => P.find((p) => p.kategorie === kat && animiert(p));
-  // Hintergrund: echte Fotos bevorzugen – sonst je Kategorie ein gezeichnetes Gericht
-  const fotos = P.filter((p) => p.foto && animiert(p));
-  const deko = fotos.length >= 4
-    ? [fotos[0], fotos[3], fotos[1], fotos[fotos.length - 1]]
-    : [first('salate'), first('wraps'), first('sandwiches'), first('bowls')];
-  $('#hero-deko').innerHTML = deko.map((p, i) =>
-    p ? `<div class="deko d${i + 1}">${Food.render(p, { deko: true, crop: true })}</div>` : '').join('');
+  const stationName = (k) => k.station || k.name;
 
   $('#kategorie-kacheln').innerHTML = K.filter((k) => first(k.id)).map((k) => {
     const p = first(k.id);
     return `<a class="kachel" href="#${k.id}">
       <span class="kachel-bild">${p ? Food.render(p, { deko: true, crop: true }) : ''}</span>
-      <span class="kachel-name">${esc(k.name)}</span>
+      <span class="kachel-name">${esc(stationName(k))}</span>
     </a>`;
   }).join('');
 
   /* ---------- Kategorie-Leiste über dem Angebot ---------- */
-  $('#kat-links').innerHTML = K.map((k) => `<a href="#${k.id}">${esc(k.name)}</a>`).join('');
+  $('#kat-links').innerHTML = K.map((k) => `<a href="#${k.id}">${esc(stationName(k))}</a>`).join('');
 
   /* ---------- Angebot ---------- */
   const MERKMAL = { vegan: 'Vegan', vegetarisch: 'Vegetarisch', scharf: 'Scharf', warm: 'Warm' };
@@ -79,19 +73,56 @@
     </article>`;
   }
 
+  // Lampen über jeder Station (Position in %, Typ, Seillänge)
+  const LAMPEN = [[12, 'rund', 40], [24, 'lang', 10], [78, 'lang', 26], [90, 'rund', 56]];
+  const lampen = () => `<div class="lampen" aria-hidden="true">${LAMPEN.map(([x, typ, seil], i) =>
+    `<span class="lampe lampe-${typ}" style="--x:${x}%;--seil:${seil}px;--v:${(i * 1.7).toFixed(1)}s"></span>`).join('')}</div>`;
+
   $('#angebot-inhalt').innerHTML = K.map((k) => {
     const prods = P.filter((p) => p.kategorie === k.id);
-    return `<section class="kategorie" id="${k.id}" aria-labelledby="h-${k.id}">
-      <div class="wrap">
-        <div class="kat-kopf reveal">
-          <p class="eyebrow">${esc(k.untertitel)}</p>
-          <h2 id="h-${k.id}">${esc(k.name)}</h2>
-          <p class="lead">${esc(k.text)}</p>
+    const nurSnacks = prods.every((p) => p.typ === 'einfach');
+    return `<section class="kategorie station" id="${k.id}" aria-labelledby="h-${k.id}">
+      <div class="station-wand">
+        ${lampen()}
+        <div class="wrap">
+          <div class="station-schild reveal">
+            <p class="eyebrow">${esc(k.name)} · ${esc(k.untertitel)}</p>
+            <h2 id="h-${k.id}">${esc(stationName(k))}</h2>
+            <p class="lead">${esc(k.text)}</p>
+          </div>
         </div>
-        <div class="${prods.every((p) => p.typ === 'einfach') ? 'snacks' : 'produkte'}">${prods.map(karte).join('')}</div>
+      </div>
+      <div class="theke${nurSnacks ? ' theke-snacks' : ''}">
+        <div class="wrap theke-innen">
+          ${nurSnacks ? '' : `<button type="button" class="theke-pfeil zurueck" aria-label="Vorherige Gerichte">‹</button>
+          <button type="button" class="theke-pfeil weiter" aria-label="Weitere Gerichte">›</button>`}
+          <div class="${nurSnacks ? 'snacks' : 'produkte theke-reihe'}">${prods.map(karte).join('')}</div>
+        </div>
       </div>
     </section>`;
   }).join('');
+
+  // Pfeile an der Theke: eine Karte weiter/zurück
+  $$('.theke-innen').forEach((t) => {
+    const reihe = $('.theke-reihe', t);
+    if (!reihe) return;
+    const pruefen = () => {
+      const max = reihe.scrollWidth - reihe.clientWidth - 4;
+      t.classList.toggle('kann-zurueck', reihe.scrollLeft > 4);
+      t.classList.toggle('kann-weiter', reihe.scrollLeft < max);
+    };
+    t.addEventListener('click', (e) => {
+      const b = e.target.closest('.theke-pfeil');
+      if (!b) return;
+      const karte = $('.produkt:not([hidden])', reihe);
+      const schritt = karte ? karte.getBoundingClientRect().width + 22 : 400;
+      reihe.scrollBy({ left: b.classList.contains('weiter') ? schritt : -schritt, behavior: 'smooth' });
+    });
+    reihe.addEventListener('scroll', pruefen, { passive: true });
+    window.addEventListener('resize', pruefen);
+    t._pruefen = pruefen;
+    pruefen();
+  });
 
   $$('.stage').forEach(Food.attach);
 
@@ -108,6 +139,7 @@
       if (ok) el.classList.add('drin');
     });
     $$('.kategorie').forEach((sec) => { sec.hidden = !sec.querySelector('.produkt:not([hidden]), .snack:not([hidden])'); });
+    $$('.theke-innen').forEach((t) => t._pruefen && t._pruefen());
   });
 
   // aktive Kategorie in der Leiste hervorheben
@@ -336,6 +368,48 @@
   const onScroll = () => kopf.classList.toggle('gescrollt', window.scrollY > 40);
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  /* ---------- Store-Effekte: Hereinlaufen, Panorama, Gerichte setzen sich zusammen ---------- */
+  const wenigBewegung = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero = $('.hero');
+  const pano = $('#panorama');
+  let tick = false;
+  function storeScroll() {
+    tick = false;
+    const vh = window.innerHeight;
+    // Hero: beim Scrollen "in den Laden hineinlaufen"
+    const h = Math.min(1, Math.max(0, window.scrollY / (hero.offsetHeight || vh)));
+    hero.style.setProperty('--rein', h.toFixed(3));
+    // Panorama: seitlich umschauen, solange es im Bild ist
+    const r = pano.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < vh) {
+      const t = 1 - (r.bottom / (vh + r.height));
+      pano.style.setProperty('--pan', Math.min(1, Math.max(0, t)).toFixed(3));
+    }
+  }
+  if (!wenigBewegung) {
+    window.addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(storeScroll); } }, { passive: true });
+    storeScroll();
+    requestAnimationFrame(() => document.body.classList.add('geladen'));
+  } else {
+    document.body.classList.add('geladen');
+  }
+
+  // Gerichte setzen sich zusammen, wenn sie zum ersten Mal ins Bild kommen
+  if (!wenigBewegung && 'IntersectionObserver' in window) {
+    const zusammen = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      const st = en.target;
+      zusammen.unobserve(st);
+      if (st.classList.contains('is-open')) return;
+      st.classList.add('sofort', 'is-open');
+      void st.offsetWidth; // ohne Animation in den "zerlegten" Zustand springen
+      requestAnimationFrame(() => st.classList.remove('sofort'));
+      // erst wenn die Karte eingeblendet ist, fliegen die Zutaten zusammen
+      setTimeout(() => st.classList.remove('is-open'), 550);
+    }), { threshold: 0.6 });
+    $$('.stage').forEach((st) => zusammen.observe(st));
+  }
 
   /* ---------- Sanftes Einblenden ---------- */
   if ('IntersectionObserver' in window) {
