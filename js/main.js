@@ -22,7 +22,11 @@
   /* ---------- Hero: Deko im Hintergrund + Kategorie-Kacheln ---------- */
   const animiert = (p) => p.typ !== 'einfach';
   const first = (kat) => P.find((p) => p.kategorie === kat && animiert(p));
-  const deko = [first('salate'), first('wraps'), first('sandwiches'), first('bowls')];
+  // Hintergrund: echte Fotos bevorzugen – sonst je Kategorie ein gezeichnetes Gericht
+  const fotos = P.filter((p) => p.foto && animiert(p));
+  const deko = fotos.length >= 4
+    ? [fotos[0], fotos[3], fotos[1], fotos[fotos.length - 1]]
+    : [first('salate'), first('wraps'), first('sandwiches'), first('bowls')];
   $('#hero-deko').innerHTML = deko.map((p, i) =>
     p ? `<div class="deko d${i + 1}">${Food.render(p, { deko: true, crop: true })}</div>` : '').join('');
 

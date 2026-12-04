@@ -34,43 +34,43 @@ window.KATEGORIEN = [
 window.PRODUKTE = [
   /* ================= SALATE ================= */
   {
-    id: 'falafel-tahini-salad', kategorie: 'salate', typ: 'bowl', name: 'Falafel Tahini Salad',
+    id: 'falafel-tahini-salad', kategorie: 'salate', typ: 'bowl', foto: true, name: 'Falafel Tahini Salad',
     beschreibung: 'Falafel, Süßkartoffel, cremiger Hummus, Rote Bete, Granatapfelkerne und Gurken, verfeinert mit frischer Minze.',
     basis: 'salat', zutaten: ['falafel', 'suesskartoffel', 'hummus', 'rotebete', 'granatapfel', 'gurke', 'minze', 'tahini'],
     merkmale: ['vegan'], preis: null,
   },
   {
-    id: 'avocado-halloumi-salad', kategorie: 'salate', typ: 'bowl', name: 'Avocado Halloumi Salad',
+    id: 'avocado-halloumi-salad', kategorie: 'salate', typ: 'bowl', foto: true, name: 'Avocado Halloumi Salad',
     beschreibung: 'Frisch gegrillter Halloumi, Avocado, Kirschtomaten, Gurke, Granatapfelkerne, geröstete Croûtons und frische Minze.',
     basis: 'salat', zutaten: ['halloumi', 'avocado', 'tomate', 'gurke', 'granatapfel', 'croutons', 'minze', 'honigsenf'],
     merkmale: ['vegetarisch'], preis: null,
   },
   {
-    id: 'paris-salad', kategorie: 'salate', typ: 'bowl', name: 'Paris Salad',
+    id: 'paris-salad', kategorie: 'salate', typ: 'bowl', foto: true, name: 'Paris Salad',
     beschreibung: 'Original französischer Ziegenkäse, Walnüsse, knackige Paprika und süße Weintrauben.',
     basis: 'salat', zutaten: ['ziegenkaese', 'walnuesse', 'paprika', 'weintrauben', 'honigsenf'],
     merkmale: ['vegetarisch'], preis: null,
   },
   {
-    id: 'caesar-chicken-salad', kategorie: 'salate', typ: 'bowl', name: 'Caesar Chicken Salad',
+    id: 'caesar-chicken-salad', kategorie: 'salate', typ: 'bowl', foto: true, name: 'Caesar Chicken Salad',
     beschreibung: 'Frisch gegrillte Hähnchen-Filetstreifen, Kirschtomaten, Ei, ital. Hartkäse und geröstete Croûtons.',
     basis: 'salat', zutaten: ['haehnchen', 'tomate', 'ei', 'hartkaese', 'croutons', 'caesar'],
     preis: null,
   },
   {
-    id: 'chicken-vitality-salad', kategorie: 'salate', typ: 'bowl', name: 'Chicken Vitality Salad',
+    id: 'chicken-vitality-salad', kategorie: 'salate', typ: 'bowl', foto: true, name: 'Chicken Vitality Salad',
     beschreibung: 'Gegrillte Hähnchen-Filetstreifen, Karotten, Schafskäse, Gurken, Ei, Kürbis- & Sonnenblumenkerne und frische Kresse.',
     basis: 'salat', zutaten: ['haehnchen', 'karotte', 'schafskaese', 'gurke', 'ei', 'kerne', 'kresse', 'rucoladressing'],
     preis: null,
   },
   {
-    id: 'big-easy-beef-salad', kategorie: 'salate', typ: 'bowl', name: 'Big Easy Beef Salad',
+    id: 'big-easy-beef-salad', kategorie: 'salate', typ: 'bowl', foto: true, name: 'Big Easy Beef Salad',
     beschreibung: 'Frisch gegrilltes Weiderind, Edamame, Karotte, Paprika, Erdnüsse und Frühlingszwiebeln.',
     basis: 'salat', zutaten: ['rind', 'edamame', 'karotte', 'paprika', 'erdnuesse', 'fruehlingszwiebel', 'balsamico'],
     preis: null,
   },
   {
-    id: 'salmon-spring-salad', kategorie: 'salate', typ: 'bowl', name: 'Salmon Spring Salad',
+    id: 'salmon-spring-salad', kategorie: 'salate', typ: 'bowl', foto: true, name: 'Salmon Spring Salad',
     beschreibung: 'Norwegischer Premium-Räucherlachs, Roast Potatoes, Schafskäse, Kirschtomaten, Kürbis- & Sonnenblumenkerne und Kresse.',
     basis: 'salat', zutaten: ['lachs', 'kartoffeln', 'schafskaese', 'tomate', 'kerne', 'kresse', 'honigsenf'],
     preis: null,

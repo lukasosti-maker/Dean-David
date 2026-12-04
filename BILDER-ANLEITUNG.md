@@ -11,13 +11,13 @@ Ein Gericht besteht aus mehreren Einzelbildern:
 
 | Ordner | Was | Ansicht |
 |---|---|---|
-| `assets/gerichte/<id>.png` | das ganze, fertige Gericht | Bowl/Salat: **von oben**. Wrap/Sandwich: **schräg von der Seite** |
-| `assets/schalen/weiss.png` | die **leere** weiße Schale | von oben |
-| `assets/schalen/tortilla.png` | eine flache, ausgebreitete Tortilla | von oben |
-| `assets/zutaten/<name>.png` | **eine** Portion einer Zutat | von oben |
-| `assets/schichten/<name>.png` | eine Sandwich-Schicht (Brot, Tomatenscheiben …) | von der Seite, breites Format |
+| `assets/gerichte/<id>` | das ganze, fertige Gericht | Bowl/Salat: **von oben**. Wrap/Sandwich: **schräg von der Seite** |
+| `assets/schalen/weiss` | die **leere** weiße Schale | von oben |
+| `assets/schalen/tortilla` | eine flache, ausgebreitete Tortilla | von oben |
+| `assets/zutaten/<name>` | **eine** Portion einer Zutat | von oben |
+| `assets/schichten/<name>` | eine Sandwich-Schicht (Brot, Tomatenscheiben …) | von der Seite, breites Format |
 
-**Zutaten-Bilder werden geteilt:** `zutaten/haehnchen.png` erscheint in allen 8 Gerichten
+**Zutaten-Bilder werden geteilt:** `zutaten/haehnchen` erscheint in allen 8 Gerichten
 mit Hähnchen. Jede Zutat braucht man nur einmal.
 
 Wenn die Bilder eines Gerichts da sind, wird in `js/produkte.js` beim Gericht
@@ -72,150 +72,153 @@ Für Saucen/Dressings: *„ein Klecks / Spiegel Caesar Dressing, von oben, ohne 
 > Bild: eine Schicht **Strauchtomaten-Scheiben**, nebeneinander in einer Reihe, exakt **von der
 > Seite**, sehr breites flaches Format (z. B. 1536×512), mittig.
 
-## Pilot: erstmal nur ein Gericht
+## Am einfachsten: eine Collage pro Gericht
 
-Wir testen das Ganze mit dem **Caesar Chicken Salad**. Dafür braucht es 9 Bilder:
+So hat es bei den Salaten super funktioniert: **ein Bild pro Gericht**, auf dem die leere
+Schale, jede Zutat in einem eigenen Kästchen und unten das fertige Gericht zu sehen sind
+(alles auf demselben hellen Untergrund). Claude schneidet die Teile aus, entfernt den
+Hintergrund und baut sie ein.
 
-- [ ] `gerichte/caesar-chicken-salad.png` (das ganze Gericht von oben)
-- [ ] `schalen/weiss.png` (leere Schale)
-- [ ] `zutaten/salat.png` (Salat)
-- [ ] `zutaten/haehnchen.png` (Hähnchen)
-- [ ] `zutaten/tomate.png` (Kirschtomaten)
-- [ ] `zutaten/ei.png` (Ei)
-- [ ] `zutaten/hartkaese.png` (gehobelter Hartkäse)
-- [ ] `zutaten/croutons.png` (Croûtons)
-- [ ] `zutaten/caesar.png` (Caesar Dressing)
+Prompt dafür:
 
-**So kommen die Bilder rein:** Einfach die Bilder hier im Chat mit Claude hochladen und
-dazuschreiben, was drauf ist. Claude schneidet sie zu, entfernt bei Bedarf den weißen
-Hintergrund, benennt sie richtig, legt sie in den passenden Ordner und schaltet das
-Gericht auf Foto um.
+> Erstelle eine Food-Foto-Collage für „<Name des Gerichts>“. Oben ein Raster aus gleich großen
+> Kästchen auf hellem Stein-Untergrund: 1. die leere helle Schale, dann jede Zutat einzeln als
+> kleine Portion: <Zutaten aufzählen>. Jede Zutat komplett im Kästchen, mit Abstand zum Rand,
+> Zutaten nicht vermischen. Unten groß das fertige Gericht in derselben Schale. Fotorealistisch,
+> weiches Tageslicht, kein Text.
+
+Tipps:
+- **Ein Gericht pro Bild** statt mehrere auf einem Bild: dann ist jedes Teil größer und schärfer.
+- Bei weißen Zutaten (Feta, Ziegenkäse, Parmesan) hilft ein etwas dunklerer Untergrund.
+- Bilder einfach hier im Chat hochladen.
+
+Claude speichert die Bilder als `.webp` (viel kleiner als PNG, lädt schneller).
 
 ## Komplette Liste aller Bilder
 
-Insgesamt sind es 111 Bilder. Die Zahl in Klammern sagt, in wie vielen Gerichten das
+Insgesamt sind es 111 Bilder. ✅ = schon da (alle 7 Salate sind fertig). Die Zahl in Klammern sagt, in wie vielen Gerichten das
 Bild vorkommt. Mit den häufigsten anzufangen lohnt sich am meisten.
 
 ### Ganze Gerichte (26)
 
-- [ ] `gerichte/falafel-tahini-salad.png`: Falafel Tahini Salad
-- [ ] `gerichte/avocado-halloumi-salad.png`: Avocado Halloumi Salad
-- [ ] `gerichte/paris-salad.png`: Paris Salad
-- [ ] `gerichte/caesar-chicken-salad.png`: Caesar Chicken Salad
-- [ ] `gerichte/chicken-vitality-salad.png`: Chicken Vitality Salad
-- [ ] `gerichte/big-easy-beef-salad.png`: Big Easy Beef Salad
-- [ ] `gerichte/salmon-spring-salad.png`: Salmon Spring Salad
-- [ ] `gerichte/veggie-buddha-bowl.png`: Veggie Buddha Bowl
-- [ ] `gerichte/vegan-falafel-bowl.png`: Vegan Falafel Bowl
-- [ ] `gerichte/japanese-beef-bowl.png`: Japanese Beef Bowl
-- [ ] `gerichte/crunchy-chicken-bowl.png`: Crunchy Chicken Bowl
-- [ ] `gerichte/chicken-teriyaki-bowl.png`: Chicken Teriyaki Bowl
-- [ ] `gerichte/avocado-chicken-bowl.png`: Avocado Chicken Bowl
-- [ ] `gerichte/yellow-avocado-curry.png`: Yellow Avocado Curry
-- [ ] `gerichte/red-thai-chicken-curry.png`: Red Thai Chicken Curry
-- [ ] `gerichte/caesar-chicken-wrap.png`: Caesar Chicken Wrap
-- [ ] `gerichte/veggie-goat-wrap.png`: Veggie Goat Wrap
-- [ ] `gerichte/falafel-mezze-wrap.png`: Falafel Mezze Wrap
-- [ ] `gerichte/hot-chicken-teriyaki-wrap.png`: Hot Chicken Teriyaki Wrap
-- [ ] `gerichte/hot-kebab-wrap.png`: Hot Kebab Wrap
-- [ ] `gerichte/pesto-chicken-flatbread.png`: Pesto Chicken Flatbread
-- [ ] `gerichte/oliven-schafskaese-flatbread.png`: Oliven Schafskäse Flatbread
-- [ ] `gerichte/creamy-coriander-avocado-flatbread.png`: Creamy Coriander Avocado Flatbread
-- [ ] `gerichte/avocado-mozzarella-sandwich.png`: Avocado Mozzarella Sandwich
-- [ ] `gerichte/chicken-avocado-sandwich.png`: Chicken Avocado Sandwich
-- [ ] `gerichte/vegan-sweet-potato-sandwich.png`: Vegan Sweet Potato Sandwich
+- [x] `gerichte/falafel-tahini-salad`: Falafel Tahini Salad
+- [x] `gerichte/avocado-halloumi-salad`: Avocado Halloumi Salad
+- [x] `gerichte/paris-salad`: Paris Salad
+- [x] `gerichte/caesar-chicken-salad`: Caesar Chicken Salad
+- [x] `gerichte/chicken-vitality-salad`: Chicken Vitality Salad
+- [x] `gerichte/big-easy-beef-salad`: Big Easy Beef Salad
+- [x] `gerichte/salmon-spring-salad`: Salmon Spring Salad
+- [ ] `gerichte/veggie-buddha-bowl`: Veggie Buddha Bowl
+- [ ] `gerichte/vegan-falafel-bowl`: Vegan Falafel Bowl
+- [ ] `gerichte/japanese-beef-bowl`: Japanese Beef Bowl
+- [ ] `gerichte/crunchy-chicken-bowl`: Crunchy Chicken Bowl
+- [ ] `gerichte/chicken-teriyaki-bowl`: Chicken Teriyaki Bowl
+- [ ] `gerichte/avocado-chicken-bowl`: Avocado Chicken Bowl
+- [ ] `gerichte/yellow-avocado-curry`: Yellow Avocado Curry
+- [ ] `gerichte/red-thai-chicken-curry`: Red Thai Chicken Curry
+- [ ] `gerichte/caesar-chicken-wrap`: Caesar Chicken Wrap
+- [ ] `gerichte/veggie-goat-wrap`: Veggie Goat Wrap
+- [ ] `gerichte/falafel-mezze-wrap`: Falafel Mezze Wrap
+- [ ] `gerichte/hot-chicken-teriyaki-wrap`: Hot Chicken Teriyaki Wrap
+- [ ] `gerichte/hot-kebab-wrap`: Hot Kebab Wrap
+- [ ] `gerichte/pesto-chicken-flatbread`: Pesto Chicken Flatbread
+- [ ] `gerichte/oliven-schafskaese-flatbread`: Oliven Schafskäse Flatbread
+- [ ] `gerichte/creamy-coriander-avocado-flatbread`: Creamy Coriander Avocado Flatbread
+- [ ] `gerichte/avocado-mozzarella-sandwich`: Avocado Mozzarella Sandwich
+- [ ] `gerichte/chicken-avocado-sandwich`: Chicken Avocado Sandwich
+- [ ] `gerichte/vegan-sweet-potato-sandwich`: Vegan Sweet Potato Sandwich
 
 ### Schale & Tortilla (2)
 
-- [ ] `schalen/weiss.png`: leere weiße Schale (15)
-- [ ] `schalen/tortilla.png`: flache Tortilla (5)
+- [x] `schalen/weiss`: leere weiße Schale (15)
+- [ ] `schalen/tortilla`: flache Tortilla (5)
 
 ### Zutaten, von oben (59)
 
-- [ ] `zutaten/salat.png`: Salat (15)
-- [ ] `zutaten/tomate.png`: Kirschtomaten (9)
-- [ ] `zutaten/gurke.png`: Gurke (8)
-- [ ] `zutaten/haehnchen.png`: Hähnchen (8)
-- [ ] `zutaten/granatapfel.png`: Granatapfelkerne (5)
-- [ ] `zutaten/minze.png`: Minze (5)
-- [ ] `zutaten/edamame.png`: Edamame (5)
-- [ ] `zutaten/reis.png`: Jasmin-Duftreis (5)
-- [ ] `zutaten/rotkohl.png`: Rotkohl (5)
-- [ ] `zutaten/avocado.png`: Avocado (4)
-- [ ] `zutaten/honigsenf.png`: Honey Mustard Dressing (4)
-- [ ] `zutaten/paprika.png`: Paprika (4)
-- [ ] `zutaten/quinoareis.png`: Quinoa & Vollkornreis (4)
-- [ ] `zutaten/koriander.png`: Koriander (4)
-- [ ] `zutaten/falafel.png`: Falafel (3)
-- [ ] `zutaten/hummus.png`: Hummus (3)
-- [ ] `zutaten/rotebete.png`: Rote Bete (3)
-- [ ] `zutaten/walnuesse.png`: Walnüsse (3)
-- [ ] `zutaten/ei.png`: Ei (3)
-- [ ] `zutaten/karotte.png`: Karotten (3)
-- [ ] `zutaten/fruehlingszwiebel.png`: Frühlingszwiebeln (3)
-- [ ] `zutaten/gemuese.png`: Gegrilltes Gemüse (3)
-- [ ] `zutaten/sesam.png`: Sesam (3)
-- [ ] `zutaten/rucola.png`: Rucola (3)
-- [ ] `zutaten/frischkaese.png`: Frischkäse (3)
-- [ ] `zutaten/suesskartoffel.png`: Süßkartoffel (2)
-- [ ] `zutaten/croutons.png`: Croûtons (2)
-- [ ] `zutaten/ziegenkaese.png`: Ziegenkäse (2)
-- [ ] `zutaten/weintrauben.png`: Weintrauben (2)
-- [ ] `zutaten/hartkaese.png`: Ital. Hartkäse (2)
-- [ ] `zutaten/caesar.png`: Caesar Dressing (2)
-- [ ] `zutaten/schafskaese.png`: Schafskäse (2)
-- [ ] `zutaten/kerne.png`: Kürbis- & Sonnenblumenkerne (2)
-- [ ] `zutaten/kresse.png`: Kresse (2)
-- [ ] `zutaten/rind.png`: Weiderind (2)
-- [ ] `zutaten/erdnuesse.png`: Erdnüsse (2)
-- [ ] `zutaten/sojasesam.png`: Soja Sesam Sauce (2)
-- [ ] `zutaten/lemonherbs.png`: Lemon Herbs Sauce (2)
-- [ ] `zutaten/mango.png`: Mango (2)
-- [ ] `zutaten/roestzwiebeln.png`: Crunchy Onions (2)
-- [ ] `zutaten/limette.png`: Limette (2)
-- [ ] `zutaten/teriyaki.png`: Teriyaki Sauce (2)
-- [ ] `zutaten/spinat.png`: Babyspinat (2)
-- [ ] `zutaten/tahini.png`: Tahini Lemon Dressing (1)
-- [ ] `zutaten/halloumi.png`: Halloumi (1)
-- [ ] `zutaten/rucoladressing.png`: Rucola Dressing (1)
-- [ ] `zutaten/balsamico.png`: Balsamico Dressing (1)
-- [ ] `zutaten/lachs.png`: Räucherlachs (1)
-- [ ] `zutaten/kartoffeln.png`: Roast Potatoes (1)
-- [ ] `zutaten/misomayo.png`: Miso Mayo (1)
-- [ ] `zutaten/spicyginger.png`: Spicy Ginger Sauce (1)
-- [ ] `zutaten/mangokokos.png`: Mango Kokos Sauce (1)
-- [ ] `zutaten/redthai.png`: Red Thai Sauce (1)
-- [ ] `zutaten/datteln.png`: Datteln (1)
-- [ ] `zutaten/salsa.png`: Mexican Salsa (1)
-- [ ] `zutaten/harissareis.png`: Harissa-Reis (1)
-- [ ] `zutaten/kebab.png`: planted.kebab (1)
-- [ ] `zutaten/zwiebel.png`: Rote Zwiebeln (1)
-- [ ] `zutaten/kebabsauce.png`: Kebab Sauce (1)
+- [x] `zutaten/salat`: Salat (15)
+- [x] `zutaten/tomate`: Kirschtomaten (9)
+- [x] `zutaten/gurke`: Gurke (8)
+- [x] `zutaten/haehnchen`: Hähnchen (8)
+- [x] `zutaten/granatapfel`: Granatapfelkerne (5)
+- [x] `zutaten/minze`: Minze (5)
+- [x] `zutaten/edamame`: Edamame (5)
+- [ ] `zutaten/reis`: Jasmin-Duftreis (5)
+- [ ] `zutaten/rotkohl`: Rotkohl (5)
+- [x] `zutaten/avocado`: Avocado (4)
+- [x] `zutaten/honigsenf`: Honey Mustard Dressing (4)
+- [x] `zutaten/paprika`: Paprika (4)
+- [ ] `zutaten/quinoareis`: Quinoa & Vollkornreis (4)
+- [ ] `zutaten/koriander`: Koriander (4)
+- [x] `zutaten/falafel`: Falafel (3)
+- [x] `zutaten/hummus`: Hummus (3)
+- [x] `zutaten/rotebete`: Rote Bete (3)
+- [x] `zutaten/walnuesse`: Walnüsse (3)
+- [x] `zutaten/ei`: Ei (3)
+- [x] `zutaten/karotte`: Karotten (3)
+- [x] `zutaten/fruehlingszwiebel`: Frühlingszwiebeln (3)
+- [ ] `zutaten/gemuese`: Gegrilltes Gemüse (3)
+- [ ] `zutaten/sesam`: Sesam (3)
+- [ ] `zutaten/rucola`: Rucola (3)
+- [ ] `zutaten/frischkaese`: Frischkäse (3)
+- [x] `zutaten/suesskartoffel`: Süßkartoffel (2)
+- [x] `zutaten/croutons`: Croûtons (2)
+- [x] `zutaten/ziegenkaese`: Ziegenkäse (2)
+- [x] `zutaten/weintrauben`: Weintrauben (2)
+- [x] `zutaten/hartkaese`: Ital. Hartkäse (2)
+- [x] `zutaten/caesar`: Caesar Dressing (2)
+- [x] `zutaten/schafskaese`: Schafskäse (2)
+- [x] `zutaten/kerne`: Kürbis- & Sonnenblumenkerne (2)
+- [x] `zutaten/kresse`: Kresse (2)
+- [x] `zutaten/rind`: Weiderind (2)
+- [x] `zutaten/erdnuesse`: Erdnüsse (2)
+- [ ] `zutaten/sojasesam`: Soja Sesam Sauce (2)
+- [ ] `zutaten/lemonherbs`: Lemon Herbs Sauce (2)
+- [ ] `zutaten/mango`: Mango (2)
+- [ ] `zutaten/roestzwiebeln`: Crunchy Onions (2)
+- [ ] `zutaten/limette`: Limette (2)
+- [ ] `zutaten/teriyaki`: Teriyaki Sauce (2)
+- [ ] `zutaten/spinat`: Babyspinat (2)
+- [x] `zutaten/tahini`: Tahini Lemon Dressing (1)
+- [x] `zutaten/halloumi`: Halloumi (1)
+- [x] `zutaten/rucoladressing`: Rucola Dressing (1)
+- [x] `zutaten/balsamico`: Balsamico Dressing (1)
+- [x] `zutaten/lachs`: Räucherlachs (1)
+- [x] `zutaten/kartoffeln`: Roast Potatoes (1)
+- [ ] `zutaten/misomayo`: Miso Mayo (1)
+- [ ] `zutaten/spicyginger`: Spicy Ginger Sauce (1)
+- [ ] `zutaten/mangokokos`: Mango Kokos Sauce (1)
+- [ ] `zutaten/redthai`: Red Thai Sauce (1)
+- [ ] `zutaten/datteln`: Datteln (1)
+- [ ] `zutaten/salsa`: Mexican Salsa (1)
+- [ ] `zutaten/harissareis`: Harissa-Reis (1)
+- [ ] `zutaten/kebab`: planted.kebab (1)
+- [ ] `zutaten/zwiebel`: Rote Zwiebeln (1)
+- [ ] `zutaten/kebabsauce`: Kebab Sauce (1)
 
 ### Sandwich-Schichten, von der Seite (24)
 
-- [ ] `schichten/tomate.png`: Strauchtomaten (5)
-- [ ] `schichten/spinat.png`: Babyspinat (4)
-- [ ] `schichten/fladen_unten.png`: Flatbread (untere Hälfte) (3)
-- [ ] `schichten/frischkaese.png`: Frischkäse (3)
-- [ ] `schichten/fladen_oben.png`: Flatbread (obere Hälfte) (3)
-- [ ] `schichten/avocado.png`: Avocado (3)
-- [ ] `schichten/brot_unten.png`: Sandwichbrot (untere Hälfte) (3)
-- [ ] `schichten/brot_oben.png`: Sandwichbrot (obere Hälfte) (3)
-- [ ] `schichten/haehnchen.png`: Hähnchen-Filet (2)
-- [ ] `schichten/mozzarella.png`: Mozzarella (2)
-- [ ] `schichten/kresse.png`: Kresse (2)
-- [ ] `schichten/sundried.png`: Sundried Tomato Aufstrich (2)
-- [ ] `schichten/basilikum.png`: Basilikum (2)
-- [ ] `schichten/chimichurri.png`: Chimichurri (1)
-- [ ] `schichten/tapenade.png`: Oliventapenade (1)
-- [ ] `schichten/rucola.png`: Rucola (1)
-- [ ] `schichten/schafskaese.png`: Schafskäse (1)
-- [ ] `schichten/salsa.png`: Mexican Salsa (1)
-- [ ] `schichten/hartkaese.png`: Ital. Hartkäse (1)
-- [ ] `schichten/koriander.png`: Koriander (1)
-- [ ] `schichten/misomayo.png`: Miso Mayo (1)
-- [ ] `schichten/suesskartoffel.png`: Süßkartoffel (1)
-- [ ] `schichten/rotkohl.png`: Rotkohl (1)
-- [ ] `schichten/roestzwiebeln.png`: Crunchy Onions (1)
+- [ ] `schichten/tomate`: Strauchtomaten (5)
+- [ ] `schichten/spinat`: Babyspinat (4)
+- [ ] `schichten/fladen_unten`: Flatbread (untere Hälfte) (3)
+- [ ] `schichten/frischkaese`: Frischkäse (3)
+- [ ] `schichten/fladen_oben`: Flatbread (obere Hälfte) (3)
+- [ ] `schichten/avocado`: Avocado (3)
+- [ ] `schichten/brot_unten`: Sandwichbrot (untere Hälfte) (3)
+- [ ] `schichten/brot_oben`: Sandwichbrot (obere Hälfte) (3)
+- [ ] `schichten/haehnchen`: Hähnchen-Filet (2)
+- [ ] `schichten/mozzarella`: Mozzarella (2)
+- [ ] `schichten/kresse`: Kresse (2)
+- [ ] `schichten/sundried`: Sundried Tomato Aufstrich (2)
+- [ ] `schichten/basilikum`: Basilikum (2)
+- [ ] `schichten/chimichurri`: Chimichurri (1)
+- [ ] `schichten/tapenade`: Oliventapenade (1)
+- [ ] `schichten/rucola`: Rucola (1)
+- [ ] `schichten/schafskaese`: Schafskäse (1)
+- [ ] `schichten/salsa`: Mexican Salsa (1)
+- [ ] `schichten/hartkaese`: Ital. Hartkäse (1)
+- [ ] `schichten/koriander`: Koriander (1)
+- [ ] `schichten/misomayo`: Miso Mayo (1)
+- [ ] `schichten/suesskartoffel`: Süßkartoffel (1)
+- [ ] `schichten/rotkohl`: Rotkohl (1)
+- [ ] `schichten/roestzwiebeln`: Crunchy Onions (1)
 

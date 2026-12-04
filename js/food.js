@@ -14,10 +14,11 @@
   'use strict';
 
   const FOTO = {
-    gerichte: 'assets/gerichte/',   // <id>.png  – ganzes Gericht
-    zutaten: 'assets/zutaten/',     // <zutat>.png – eine Portion von oben
-    schichten: 'assets/schichten/', // <schicht>.png – Sandwich-Schicht von der Seite
-    schalen: 'assets/schalen/',     // weiss.png (leere Schale), tortilla.png
+    gerichte: 'assets/gerichte/',   // <id>.webp  – ganzes Gericht
+    zutaten: 'assets/zutaten/',     // <zutat>.webp – eine Portion
+    schichten: 'assets/schichten/', // <schicht>.webp – Sandwich-Schicht von der Seite
+    schalen: 'assets/schalen/',     // weiss.webp (leere Schale), tortilla.webp
+    endung: '.webp',                // WebP mit Transparenz: viel kleiner als PNG
   };
 
   let uid = 0;
@@ -416,7 +417,7 @@
     `<image class="${cls || 'bild'}" href="${src}" x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"/>`;
   // Foto einer Zutat mit gezeichnetem Ersatz (falls das Foto fehlt)
   const zArt = (p, k, z, size, ers) => p.foto
-    ? img(FOTO.zutaten + k + '.png', size, size) + `<g class="ersatz" style="display:none" transform="scale(${ers})">${z.top()}</g>`
+    ? img(FOTO.zutaten + k + FOTO.endung, size, size) + `<g class="ersatz" style="display:none" transform="scale(${ers})">${z.top()}</g>`
     : z.top();
   const meta = (p, o) => `data-pid="${esc(p.id)}" data-opts='${JSON.stringify(o)}'`;
   const CROP = { bowl: '140 110 320 250', wrap: '125 150 370 180', sandwich: '130 140 340 210' };
@@ -430,7 +431,7 @@
     const n = items.length;
     const viel = n > 8;
     const ES = p.foto ? 1 : viel ? 1.35 : 1.55;
-    const CX = 300, CY = 216, RX = 196, RY = viel ? 168 : 160;
+    const CX = 300, CY = 216, RX = p.foto ? 216 : 196, RY = viel ? 168 : 160;
     const slots = [[-84, -6], [-30, -14], [30, -14], [86, -6], [-58, 12], [0, 14], [58, 12], [0, -2], [-104, 4], [104, 4]];
 
     const ings = items.map((k, i) => {
@@ -438,11 +439,12 @@
       const a = rad(-90 + (i * 360) / n);
       const ex = CX + Math.cos(a) * RX, ey = CY + Math.sin(a) * RY;
       const d = (0.04 * i).toFixed(2);
-      const label = lbl(z.name, p.foto ? 64 : 50, ES);
+      const FS = n > 7 ? 92 : 108; // Fotogröße: bei vielen Zutaten etwas kleiner
+      const label = lbl(z.name, p.foto ? FS * 0.6 + 6 : 50, ES);
       if (p.foto) {
         const ha = rad((i * 360) / Math.max(1, n - 1));
         const hx = i ? 300 + Math.cos(ha) * 70 : 300, hy = i ? 222 + Math.sin(ha) * 70 : 222;
-        return { sy: 0, svg: `<g class="ing" style="--hx:${f(hx)}px;--hy:${f(hy)}px;--hs:.5;--ex:${f(ex)}px;--ey:${f(ey)}px;--es:1;--d:${d}s">${zArt(p, k, z, 92, 1.6)}${label}</g>` };
+        return { sy: 0, svg: `<g class="ing" style="--hx:${f(hx)}px;--hy:${f(hy)}px;--hs:.5;--ex:${f(ex)}px;--ey:${f(ey)}px;--es:1;--d:${d}s">${zArt(p, k, z, FS, 1.6)}${label}</g>` };
       }
       if (i === 0) {
         return { sy: -99, svg: `<g class="ing" style="--hx:300px;--hy:192px;--hs:1;--ex:${f(ex)}px;--ey:${f(ey)}px;--es:${ES};--d:${d}s">` +
@@ -454,9 +456,9 @@
 
     if (p.foto) {
       return `<svg class="food bowl foto" viewBox="0 0 600 460" aria-hidden="true" ${meta(p, o)}>
-        <g class="vessel-foto" style="--gx:300px;--gy:222px">${img(FOTO.schalen + (p.schale || 'weiss') + '.png', 330, 330, 'pflicht')}</g>
+        <g class="vessel-foto" style="--gx:300px;--gy:226px">${img(FOTO.schalen + (p.schale || 'weiss') + FOTO.endung, 400, 330, 'pflicht')}</g>
         ${ings}
-        <g class="ganz-foto" style="--gx:300px;--gy:222px">${img(FOTO.gerichte + p.id + '.png', 330, 330, 'pflicht')}</g>
+        <g class="ganz-foto" style="--gx:300px;--gy:226px">${img(FOTO.gerichte + p.id + FOTO.endung, 440, 360, 'pflicht')}</g>
       </svg>`;
     }
 
@@ -504,14 +506,14 @@
     }).join('');
 
     const sheet = p.foto
-      ? `<g transform="translate(300 420)">${img(FOTO.schalen + 'tortilla.png', 360, 360, 'pflicht')}</g>`
+      ? `<g transform="translate(300 420)">${img(FOTO.schalen + 'tortilla' + FOTO.endung, 360, 360, 'pflicht')}</g>`
       : `<circle cx="300" cy="420" r="180" fill="url(#${g}-tor)"/>` +
         scatter(40, 165, 165, 9, (x, y, r) => `<ellipse cx="${f(300 + x)}" cy="${f(420 + y)}" rx="${f(3 + r() * 7)}" ry="${f(2 + r() * 4)}" fill="#b9813f" opacity="${f(0.12 + r() * 0.25)}"/>`);
 
     const cut = items.slice(0, 5).map((k, i) =>
       `<circle cx="${[-9, 8, -6, 9, -2][i]}" cy="${[-34, -16, 1, 18, 35][i]}" r="13" fill="${Z[k].farbe}"/>`).join('');
     const log = p.foto
-      ? `<g transform="translate(300 240)">${img(FOTO.gerichte + p.id + '.png', 420, 250, 'pflicht')}</g>`
+      ? `<g transform="translate(300 240)">${img(FOTO.gerichte + p.id + FOTO.endung, 420, 250, 'pflicht')}</g>`
       : `<rect x="150" y="180" width="300" height="120" rx="60" fill="url(#${g}-log)"/>
           <path d="M290,222 C330,216 380,218 418,214 M290,258 C330,252 380,258 418,254" fill="none" stroke="#c08745" stroke-width="3" opacity=".35"/>
           ${scatter(14, 120, 40, 77, (x, y, r) => `<ellipse cx="${f(330 + x)}" cy="${f(240 + y)}" rx="${f(3 + r() * 5)}" ry="${f(2 + r() * 3)}" fill="#b07434" opacity="${f(0.2 + r() * 0.25)}"/>`)}
@@ -560,7 +562,7 @@
       const ey = 405 - i * (350 / (n - 1));
       const er = i % 2 ? 2.5 : -2.5;
       const art = p.foto
-        ? img(FOTO.schichten + k + '.png', 320, Math.min(54, s.h * 2), 'bild') + `<g class="ersatz" style="display:none">${s.draw(g)}</g>`
+        ? img(FOTO.schichten + k + FOTO.endung, 320, Math.min(54, s.h * 2), 'bild') + `<g class="ersatz" style="display:none">${s.draw(g)}</g>`
         : s.draw(g);
       return `<g class="ing" style="--hx:300px;--hy:${f(closedY[i])}px;--hs:1;--ex:232px;--ey:${f(ey)}px;--es:1;--er:${er}deg;--d:${(0.05 * (n - 1 - i)).toFixed(2)}s">` +
         `${art}<g class="lbl"><path d="M156,0 H170" stroke="#9aa59e" stroke-width="2"/>${lbl(s.name, 6, 1, 17, 178, 'start', '')}</g></g>`;
@@ -573,7 +575,7 @@
       </defs>
       <ellipse class="sw-schatten" cx="300" cy="${f(240 + total / 2 + 8)}" rx="160" ry="12" fill="rgba(40,30,10,.14)"/>
       ${layers}
-      ${p.foto ? `<g class="ganz-foto" style="--gx:300px;--gy:240px">${img(FOTO.gerichte + p.id + '.png', 420, 320, 'pflicht')}</g>` : ''}
+      ${p.foto ? `<g class="ganz-foto" style="--gx:300px;--gy:240px">${img(FOTO.gerichte + p.id + FOTO.endung, 420, 320, 'pflicht')}</g>` : ''}
     </svg>`;
   }
 
@@ -582,7 +584,7 @@
     o = o || {};
     reg[p.id] = p;
     if (p.foto && o.deko) {
-      return `<svg class="food foto" viewBox="-200 -160 400 320" aria-hidden="true" ${meta(p, o)}>${img(FOTO.gerichte + p.id + '.png', 400, 320, 'pflicht')}</svg>`;
+      return `<svg class="food foto" viewBox="-200 -160 400 320" aria-hidden="true" ${meta(p, o)}>${img(FOTO.gerichte + p.id + FOTO.endung, 400, 320, 'pflicht')}</svg>`;
     }
     if (p.typ === 'wrap') return wrapSVG(p, o);
     if (p.typ === 'sandwich') return sandwichSVG(p, o);
@@ -621,9 +623,9 @@
 
   // Alle Bilder, die ein Gericht im Foto-Modus braucht
   function bilderListe(p) {
-    if (p.typ === 'sandwich') return [FOTO.gerichte + p.id + '.png'].concat(p.schichten.map((k) => FOTO.schichten + k + '.png'));
-    if (p.typ === 'wrap') return [FOTO.gerichte + p.id + '.png', FOTO.schalen + 'tortilla.png'].concat(p.zutaten.map((k) => FOTO.zutaten + k + '.png'));
-    return [FOTO.gerichte + p.id + '.png', FOTO.schalen + (p.schale || 'weiss') + '.png'].concat([p.basis].concat(p.zutaten).map((k) => FOTO.zutaten + k + '.png'));
+    if (p.typ === 'sandwich') return [FOTO.gerichte + p.id + FOTO.endung].concat(p.schichten.map((k) => FOTO.schichten + k + FOTO.endung));
+    if (p.typ === 'wrap') return [FOTO.gerichte + p.id + FOTO.endung, FOTO.schalen + 'tortilla' + FOTO.endung].concat(p.zutaten.map((k) => FOTO.zutaten + k + FOTO.endung));
+    return [FOTO.gerichte + p.id + FOTO.endung, FOTO.schalen + (p.schale || 'weiss') + FOTO.endung].concat([p.basis].concat(p.zutaten).map((k) => FOTO.zutaten + k + FOTO.endung));
   }
 
   function attach(stage) {

@@ -250,7 +250,7 @@ h1, h2, h3 { font-family: 'Outfit', 'Inter', sans-serif; line-height: 1.15; lett
 /* Foto-Modus */
 .food .vessel-foto, .food .ganz-foto { transform-origin: 0 0; }
 .food .vessel-foto { transform: translate(var(--gx), var(--gy)) scale(1); transition: transform .8s cubic-bezier(.3, 1.2, .4, 1); }
-.is-open .food .vessel-foto { transform: translate(var(--gx), calc(var(--gy) + 4px)) scale(.46); }
+.is-open .food .vessel-foto { transform: translate(var(--gx), calc(var(--gy) + 4px)) scale(.4); }
 .food .ganz-foto { transform: translate(var(--gx), var(--gy)) scale(1); transition: opacity .35s, transform .6s ease; }
 .is-open .food .ganz-foto { opacity: 0; transform: translate(var(--gx), var(--gy)) scale(1.08); }
 .food.foto .ing { opacity: 0; }
