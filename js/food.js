@@ -18,7 +18,7 @@
     zutaten: 'assets/zutaten/',     // <zutat>.webp – eine Portion
     schichten: 'assets/schichten/', // <schicht>.webp – Sandwich-Schicht von der Seite
     schalen: 'assets/schalen/',     // weiss.webp (leere Schale), tortilla.webp
-    endung: '.webp',                // WebP mit Transparenz: viel kleiner als PNG
+    endung: '.webp?v=2',            // WebP mit Transparenz (?v=… erhöhen, wenn Bilder ersetzt werden)
   };
 
   let uid = 0;
