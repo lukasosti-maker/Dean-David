@@ -11,6 +11,13 @@
   const K = window.KATEGORIEN;
   const P = window.PRODUKTE;
   const byId = Object.fromEntries(P.map((p) => [p.id, p]));
+  const katById = Object.fromEntries(K.map((k) => [k.id, k]));
+  // Einträge der Anfrage: "id" oder – bei Größen/Sorten – "id|Nummer"
+  const schluessel = (p, i = 0) => (p.optionen ? `${p.id}|${i}` : p.id);
+  const ausSchluessel = (key) => { const [id, i] = key.split('|'); return [byId[id], i === undefined ? -1 : +i]; };
+  const nameVon = (key) => { const [p, i] = ausSchluessel(key); return i >= 0 ? `${p.name} (${p.optionen[i][0]})` : p.name; };
+  const einheitVon = (p) => p.einheit || (katById[p.kategorie] || {}).einheit || 'Port.';
+  const startVon = (p) => p.start || (einheitVon(p) === 'Port.' ? 10 : (katById[p.kategorie] || {}).start || 10);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   const HINTS = {
@@ -38,25 +45,38 @@
   /* ---------- Angebot ---------- */
   const MERKMAL = { vegan: 'Vegan', vegetarisch: 'Vegetarisch', scharf: 'Scharf', warm: 'Warm' };
   const badges = (p) => (p.merkmale || []).map((m) => `<span class="merkmal m-${esc(m)}">${esc(MERKMAL[m] || m)}</span>`).join('');
-  const hinzuForm = (p) => `<form class="hinzu" data-id="${p.id}">
-      <label><span class="sr-only">Portionen ${esc(p.name)}</span>
-        <input type="number" name="menge" min="1" max="999" value="10" inputmode="numeric">
+  const preisVon = (p, i = 0) => (p.optionen ? p.optionen[i][1] : p.preis);
+  const preisHtml = (p) => {
+    const pr = preisVon(p);
+    if (!pr) return '<span class="preis">Preis auf Anfrage</span>';
+    const klein = [E.preisZusatz, p.preisInfo].filter(Boolean).join(' · ');
+    return `<span class="preis"><span class="preis-wert">${esc(pr)}</span>${klein ? ` <small>${esc(klein)}</small>` : ''}</span>`;
+  };
+  const optionenHtml = (p) => p.optionen ? `<div class="optionen" role="radiogroup" aria-label="${esc(p.optionenTitel || 'Größe')} ${esc(p.name)}">
+      ${p.optionen.map(([name], i) => `<label class="option"><input type="radio" name="opt" value="${i}" form="f-${p.id}"${i ? '' : ' checked'}><span>${esc(name)}</span></label>`).join('')}
+    </div>` : '';
+  const hinzuForm = (p) => `<form class="hinzu" id="f-${p.id}" data-id="${p.id}">
+      <label><span class="sr-only">Anzahl ${esc(p.name)}</span>
+        <input type="number" name="menge" min="1" max="999" value="${startVon(p)}" inputmode="numeric">
       </label>
-      <span class="hinzu-einheit">Port.</span>
+      <span class="hinzu-einheit">${esc(einheitVon(p))}</span>
       <button class="btn btn-klein" type="submit">+ Zur Anfrage</button>
     </form>`;
 
   function karte(p) {
     const [h1, h2] = HINTS[p.typ] || HINTS.bowl;
     const merkmale = badges(p);
+    const dm = (p.merkmale || []).concat((katById[p.kategorie] || {}).immer ? ['immer'] : []).join(' ');
+    const hinweis = p.hinweis ? `<p class="produkt-hinweis">${esc(p.hinweis)}</p>` : '';
     if (p.typ === 'einfach') {
-      return `<article class="snack reveal" id="p-${p.id}" data-merkmale="${(p.merkmale || []).join(' ')}">
+      return `<article class="snack reveal" id="p-${p.id}" data-merkmale="${dm}">
         <div class="produkt-titel"><h3>${esc(p.name)}</h3>${merkmale}</div>
-        ${p.beschreibung ? `<p>${esc(p.beschreibung)}</p>` : ''}
-        <div class="produkt-fuss">${p.preis ? `<span class="preis">${esc(p.preis)}</span>` : ''}${hinzuForm(p)}</div>
+        ${p.beschreibung ? `<p>${esc(p.beschreibung)}</p>` : ''}${hinweis}
+        ${optionenHtml(p)}
+        <div class="produkt-fuss">${preisHtml(p)}${hinzuForm(p)}</div>
       </article>`;
     }
-    return `<article class="produkt reveal" id="p-${p.id}" data-merkmale="${(p.merkmale || []).join(' ')}">
+    return `<article class="produkt reveal" id="p-${p.id}" data-merkmale="${dm}">
       <div class="stage" role="button" tabindex="0" aria-pressed="false" aria-label="${esc(p.name)} – ${esc(h1)}">
         ${Food.render(p)}
         <span class="hint" data-open="${esc(h1)}" data-close="${esc(h2)}">${esc(h1)}</span>
@@ -64,9 +84,10 @@
       <div class="produkt-info">
         <div class="produkt-titel"><h3>${esc(p.name)}</h3>${merkmale}</div>
         <p>${esc(p.beschreibung)}</p>
-        <p class="zutaten"><strong>Zutaten:</strong> ${Food.zutatenNamen(p).map(esc).join(', ')}</p>
+        <p class="zutaten"><strong>Zutaten:</strong> ${Food.zutatenNamen(p).map(esc).join(', ')}</p>${hinweis}
+        ${optionenHtml(p)}
         <div class="produkt-fuss">
-          <span class="preis">${p.preis ? esc(p.preis) : 'Preis auf Anfrage'}</span>
+          ${preisHtml(p)}
           ${hinzuForm(p)}
         </div>
       </div>
@@ -134,7 +155,7 @@
     $$('#filter button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
     $$('.produkt, .snack').forEach((el) => {
       const m = el.dataset.merkmale.split(' ');
-      const ok = fl === 'alle' || m.includes(fl) || (fl === 'vegetarisch' && m.includes('vegan'));
+      const ok = fl === 'alle' || m.includes('immer') || m.includes(fl) || (fl === 'vegetarisch' && m.includes('vegan'));
       el.hidden = !ok;
       if (ok) el.classList.add('drin');
     });
@@ -151,6 +172,16 @@
     $$('.kategorie').forEach((sec) => katIo.observe(sec));
   }
 
+  // Größe/Sorte gewechselt → Preis in der Karte anpassen
+  document.addEventListener('change', (e) => {
+    const r = e.target.closest('.optionen input');
+    if (!r) return;
+    const karte = r.closest('.produkt, .snack');
+    const p = byId[karte.id.slice(2)];
+    const w = $('.preis-wert', karte);
+    if (w) w.textContent = preisVon(p, +r.value);
+  });
+
   /* ---------- Anfrageliste ---------- */
   const auswahl = new Map();
 
@@ -165,13 +196,16 @@
       liste.innerHTML = `<li class="leer">Noch nichts ausgewählt. Wähle oben im <a href="#angebot">Angebot</a> deine Gerichte aus – oder schreib uns einfach, was du dir vorstellst.</li>`;
       return;
     }
-    liste.innerHTML = [...auswahl].map(([id, menge]) => `
+    let portionen = 0, weitere = 0;
+    auswahl.forEach((m, key) => { if (einheitVon(ausSchluessel(key)[0]) === 'Port.') portionen += m; else weitere += m; });
+    const gesamt = [portionen ? `${portionen} Portionen` : '', weitere ? `${weitere} weitere Artikel` : ''].filter(Boolean).join(' + ');
+    liste.innerHTML = [...auswahl].map(([key, menge]) => `
       <li>
-        <span class="auswahl-name">${esc(byId[id].name)}</span>
-        <input type="number" min="1" max="999" value="${menge}" data-menge="${id}" aria-label="Portionen ${esc(byId[id].name)}">
-        <button type="button" class="entfernen" data-weg="${id}" aria-label="${esc(byId[id].name)} entfernen">×</button>
+        <span class="auswahl-name">${esc(nameVon(key))}</span>
+        <input type="number" min="1" max="999" value="${menge}" data-menge="${esc(key)}" aria-label="Anzahl ${esc(nameVon(key))}">
+        <button type="button" class="entfernen" data-weg="${esc(key)}" aria-label="${esc(nameVon(key))} entfernen">×</button>
       </li>`).join('') +
-      `<li class="summe"><span>Gesamt</span><strong>${summe} Portionen</strong></li>`;
+      `<li class="summe"><span>Gesamt</span><strong>${gesamt}</strong></li>`;
   }
 
   document.addEventListener('submit', (e) => {
@@ -179,10 +213,12 @@
     if (!form) return;
     e.preventDefault();
     const menge = Math.max(1, parseInt(form.menge.value, 10) || 1);
-    const id = form.dataset.id;
-    auswahl.set(id, (auswahl.get(id) || 0) + menge);
+    const p = byId[form.dataset.id];
+    const opt = form.elements.namedItem('opt');
+    const key = schluessel(p, opt ? +opt.value : 0);
+    auswahl.set(key, (auswahl.get(key) || 0) + menge);
     zeigeAuswahl();
-    toast(`${menge} × ${byId[id].name} zur Anfrage hinzugefügt`);
+    toast(`${menge} × ${nameVon(key)} zur Anfrage hinzugefügt`);
   });
 
   $('#auswahl-liste').addEventListener('change', (e) => {
@@ -297,7 +333,7 @@
   $('#rechner-ergebnis').addEventListener('click', (ev) => {
     if (!ev.target.closest('#r-uebernehmen') || !letzterVorschlag) return;
     let n = 0;
-    letzterVorschlag.ergebnis.forEach((g) => g.posten.forEach(([id, m]) => { auswahl.set(id, (auswahl.get(id) || 0) + m); n += m; }));
+    letzterVorschlag.ergebnis.forEach((g) => g.posten.forEach(([id, m]) => { const key = schluessel(byId[id]); auswahl.set(key, (auswahl.get(key) || 0) + m); n += m; }));
     $('#f-personen').value = letzterVorschlag.personen;
     zeigeAuswahl();
     toast(`${n} Portionen für ${letzterVorschlag.personen} Personen übernommen`);
@@ -318,7 +354,7 @@
   $('#anfrage-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const d = new FormData(e.target);
-    const zeilen = [...auswahl].map(([id, m]) => `- ${m} × ${byId[id].name}`);
+    const zeilen = [...auswahl].map(([key, m]) => `- ${m} × ${nameVon(key)}`);
     const text = [
       'Hallo,',
       '',
