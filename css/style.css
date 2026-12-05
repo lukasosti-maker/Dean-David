@@ -578,3 +578,7 @@ fieldset.feld { border: 0; padding: 0; margin: 0; }
   .lampe { animation: none; }
   .hero-foto, .panorama-bild { transform: none !important; filter: none !important; }
 }
+
+/* Preis-Hinweis & Preise bei Sweets */
+.preis-hinweis { font-size: .85rem; opacity: .8; margin-top: 10px; }
+.snack .produkt-fuss { justify-content: space-between; align-items: center; gap: 10px; }

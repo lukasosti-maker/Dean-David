@@ -2,6 +2,7 @@
    produkte.js – HIER pflegst du das Angebot.
 
    Stand: Speisekarte von deananddavid.com (Screenshots vom 04.12.).
+   Preise: aus der Artikelübersicht vom 03.04.2026 (NUR Verkaufspreise!).
    ⚠ Bitte mit dem tatsächlichen CATERING-Angebot deines Dads abgleichen
      (Store-Karte und Catering-Karte sind nicht unbedingt gleich).
 
@@ -19,6 +20,8 @@ window.EINSTELLUNGEN = {
   email: 'catering@example.com',            // ← Platzhalter: echte Adresse eintragen
   telefon: '+49 000 0000000',               // ← Platzhalter
   ort: 'Musterstraße 1, 00000 Musterstadt', // ← Platzhalter
+  // ⚠ Netto oder brutto? Bitte mit deinem Dad klären und hier ergänzen.
+  preisHinweis: 'Preise pro Portion · Preisliste Stand 03.04.2026 · Lieferung & Equipment auf Anfrage',
 };
 
 /* ---------- Mengenrechner ----------
@@ -54,43 +57,43 @@ window.PRODUKTE = [
     id: 'falafel-tahini-salad', kategorie: 'salate', typ: 'bowl', foto: true, name: 'Falafel Tahini Salad',
     beschreibung: 'Falafel, Süßkartoffel, cremiger Hummus, Rote Bete, Granatapfelkerne und Gurken, verfeinert mit frischer Minze.',
     basis: 'salat', zutaten: ['falafel', 'suesskartoffel', 'hummus', 'rotebete', 'granatapfel', 'gurke', 'minze', 'tahini'],
-    merkmale: ['vegan'], preis: null,
+    merkmale: ['vegan'], preis: '13,95 €',
   },
   {
     id: 'avocado-halloumi-salad', kategorie: 'salate', typ: 'bowl', foto: true, name: 'Avocado Halloumi Salad',
     beschreibung: 'Frisch gegrillter Halloumi, Avocado, Kirschtomaten, Gurke, Granatapfelkerne, geröstete Croûtons und frische Minze.',
     basis: 'salat', zutaten: ['halloumi', 'avocado', 'tomate', 'gurke', 'granatapfel', 'croutons', 'minze', 'honigsenf'],
-    merkmale: ['vegetarisch'], preis: null,
+    merkmale: ['vegetarisch'], preis: '13,95 €',
   },
   {
     id: 'paris-salad', kategorie: 'salate', typ: 'bowl', foto: true, name: 'Paris Salad',
     beschreibung: 'Original französischer Ziegenkäse, Walnüsse, knackige Paprika und süße Weintrauben.',
     basis: 'salat', zutaten: ['ziegenkaese', 'walnuesse', 'paprika', 'weintrauben', 'honigsenf'],
-    merkmale: ['vegetarisch'], preis: null,
+    merkmale: ['vegetarisch'], preis: '13,45 €',
   },
   {
     id: 'caesar-chicken-salad', kategorie: 'salate', typ: 'bowl', foto: true, name: 'Caesar Chicken Salad',
     beschreibung: 'Frisch gegrillte Hähnchen-Filetstreifen, Kirschtomaten, Ei, ital. Hartkäse und geröstete Croûtons.',
     basis: 'salat', zutaten: ['haehnchen', 'tomate', 'ei', 'hartkaese', 'croutons', 'caesar'],
-    preis: null,
+    preis: '13,95 €',
   },
   {
     id: 'chicken-vitality-salad', kategorie: 'salate', typ: 'bowl', foto: true, name: 'Chicken Vitality Salad',
     beschreibung: 'Gegrillte Hähnchen-Filetstreifen, Karotten, Schafskäse, Gurken, Ei, Kürbis- & Sonnenblumenkerne und frische Kresse.',
     basis: 'salat', zutaten: ['haehnchen', 'karotte', 'schafskaese', 'gurke', 'ei', 'kerne', 'kresse', 'rucoladressing'],
-    preis: null,
+    preis: '13,95 €',
   },
   {
     id: 'big-easy-beef-salad', kategorie: 'salate', typ: 'bowl', foto: true, name: 'Big Easy Beef Salad',
     beschreibung: 'Frisch gegrilltes Weiderind, Edamame, Karotte, Paprika, Erdnüsse und Frühlingszwiebeln.',
     basis: 'salat', zutaten: ['rind', 'edamame', 'karotte', 'paprika', 'erdnuesse', 'fruehlingszwiebel', 'balsamico'],
-    preis: null,
+    preis: '14,95 €',
   },
   {
     id: 'salmon-spring-salad', kategorie: 'salate', typ: 'bowl', foto: true, name: 'Salmon Spring Salad',
     beschreibung: 'Norwegischer Premium-Räucherlachs, Roast Potatoes, Schafskäse, Kirschtomaten, Kürbis- & Sonnenblumenkerne und Kresse.',
     basis: 'salat', zutaten: ['lachs', 'kartoffeln', 'schafskaese', 'tomate', 'kerne', 'kresse', 'honigsenf'],
-    preis: null,
+    preis: '15,95 €',
   },
 
   /* ================= BOWLS ================= */
@@ -98,50 +101,50 @@ window.PRODUKTE = [
     id: 'veggie-buddha-bowl', kategorie: 'bowls', typ: 'bowl', foto: true, name: 'Veggie Buddha Bowl',
     beschreibung: 'Gegrilltes Gemüse, Süßkartoffel, Rote Bete, Edamame und Walnüsse auf warmem Quinoa & Vollkornreis mit frischem Salat.',
     basis: 'quinoareis', zutaten: ['gemuese', 'suesskartoffel', 'rotebete', 'edamame', 'walnuesse', 'salat', 'sojasesam'],
-    merkmale: ['vegetarisch'], preis: null,
+    merkmale: ['vegetarisch'], preis: '14,25 €',
   },
   {
     id: 'vegan-falafel-bowl', kategorie: 'bowls', typ: 'bowl', foto: true, name: 'Vegan Falafel Bowl',
     beschreibung: 'Falafel, cremiger Hummus, Granatapfelkerne, Rote Bete, Gurken, Karotten und Minze auf warmem Quinoa & Vollkornreis.',
     basis: 'quinoareis', zutaten: ['falafel', 'hummus', 'granatapfel', 'rotebete', 'gurke', 'karotte', 'minze', 'salat', 'lemonherbs'],
-    merkmale: ['vegan'], preis: null,
+    merkmale: ['vegan'], preis: '14,45 €',
   },
   {
     id: 'japanese-beef-bowl', kategorie: 'bowls', typ: 'bowl', foto: true, name: 'Japanese Beef Bowl',
     beschreibung: 'Frisch gegrilltes Weiderind, Rotkohl, Gurken, Mango, Miso Mayo, geröstete Erdnüsse und Koriander auf Jasmin-Duftreis.',
     basis: 'reis', zutaten: ['rind', 'rotkohl', 'gurke', 'mango', 'misomayo', 'erdnuesse', 'koriander', 'salat', 'spicyginger'],
-    preis: null,
+    preis: '15,95 €',
   },
   {
     id: 'crunchy-chicken-bowl', kategorie: 'bowls', typ: 'bowl', foto: true, name: 'Crunchy Chicken Bowl',
     beschreibung: 'Gegrillte Hähnchen-Filetstreifen, Edamame, Kirschtomaten, Mango, Granatapfelkerne und Crunchy Onions auf Quinoa & Vollkornreis.',
     basis: 'quinoareis', zutaten: ['haehnchen', 'edamame', 'tomate', 'mango', 'granatapfel', 'roestzwiebeln', 'salat', 'sojasesam'],
-    preis: null,
+    preis: '14,95 €',
   },
   {
     id: 'chicken-teriyaki-bowl', kategorie: 'bowls', typ: 'bowl', foto: true, name: 'Chicken Teriyaki Bowl',
     beschreibung: 'Gegrillte Hähnchen-Filetstreifen, Rotkohl, Kirschtomaten, Gurken, Frühlingszwiebeln, Sesam und Limette auf Jasmin-Duftreis.',
     basis: 'reis', zutaten: ['haehnchen', 'rotkohl', 'tomate', 'gurke', 'fruehlingszwiebel', 'sesam', 'limette', 'teriyaki'],
-    preis: null,
+    preis: '14,95 €',
   },
   {
     id: 'avocado-chicken-bowl', kategorie: 'bowls', typ: 'bowl', foto: true, name: 'Avocado Chicken Bowl',
     beschreibung: 'Frisch gegrilltes Hähnchen-Filet, Avocado, Paprika, Kirschtomaten, Koriander, Frühlingszwiebeln und Limette auf Quinoa & Vollkornreis.',
     basis: 'quinoareis', zutaten: ['haehnchen', 'avocado', 'paprika', 'tomate', 'koriander', 'fruehlingszwiebel', 'limette', 'salat', 'lemonherbs'],
-    preis: null,
+    preis: '14,95 €',
   },
   // ⚠ Die nächsten zwei Bowls stammen aus der Bild-Collage – Zutaten & Text bitte mit der echten Karte prüfen
   {
     id: 'salmon-avocado-bowl', kategorie: 'bowls', typ: 'bowl', foto: true, name: 'Salmon Avocado Bowl',
     beschreibung: 'Räucherlachs, Avocado, Edamame, Rote Bete, Crunchy Onions, Sesam und Koriander auf Quinoa & Vollkornreis mit frischem Salat.',
     basis: 'quinoareis', zutaten: ['lachs', 'avocado', 'edamame', 'rotebete', 'roestzwiebeln', 'sesam', 'koriander', 'salat', 'sojasesam'],
-    preis: null,
+    preis: '16,45 €',
   },
   {
     id: 'california-poke-bowl', kategorie: 'bowls', typ: 'bowl', foto: true, name: 'California Poke Bowl',
     beschreibung: 'Lachs, Avocado, Mango, Gurke, Frühlingszwiebeln, Crunchy Onions und Sesam auf Jasmin-Duftreis mit Miso Mayo und Spicy Ginger Sauce.',
     basis: 'reis', zutaten: ['lachs', 'avocado', 'mango', 'gurke', 'fruehlingszwiebel', 'roestzwiebeln', 'sesam', 'misomayo', 'spicyginger'],
-    preis: null,
+    preis: '16,45 €',
   },
 
   /* ================= CURRIES ================= */
@@ -149,13 +152,13 @@ window.PRODUKTE = [
     id: 'yellow-avocado-curry', kategorie: 'curries', typ: 'bowl', name: 'Yellow Avocado Curry',
     beschreibung: 'Frisches Gemüse, Avocado, Edamame, Röstzwiebeln, Koriander und Sesam in Mango-Kokos-Sauce mit Jasmin-Duftreis.',
     basis: 'reis', zutaten: ['gemuese', 'avocado', 'edamame', 'roestzwiebeln', 'koriander', 'sesam', 'mangokokos'],
-    merkmale: ['vegan'], preis: null,
+    merkmale: ['vegan'], preis: '12,45 €',
   },
   {
     id: 'red-thai-chicken-curry', kategorie: 'curries', typ: 'bowl', name: 'Red Thai Chicken Curry',
     beschreibung: 'Gegrilltes Hähnchen-Filet, frisches Gemüse, Rotkraut, Edamame, Koriander und Sesam in Red Thai Sauce mit Jasmin-Duftreis.',
     basis: 'reis', zutaten: ['haehnchen', 'gemuese', 'rotkohl', 'edamame', 'koriander', 'sesam', 'redthai'],
-    merkmale: ['scharf'], preis: null,
+    merkmale: ['scharf'], preis: '12,95 €',
   },
 
   /* ================= WRAPS ================= */
@@ -163,7 +166,7 @@ window.PRODUKTE = [
     id: 'caesar-chicken-wrap', kategorie: 'wraps', typ: 'wrap', foto: true, name: 'Caesar Chicken Wrap',
     beschreibung: 'Handgedreht mit gegrillten Hähnchen-Filetstreifen, Kirschtomaten, Ei, ital. Hartkäse, Rucola & Salat, Frischkäse und Caesar Dressing.',
     zutaten: ['haehnchen', 'tomate', 'ei', 'hartkaese', 'rucola', 'salat', 'frischkaese', 'caesar'],
-    preis: null,
+    preis: '13,00 € · 1 Wrap = 2 Hälften',
   },
   {
     id: 'veggie-goat-wrap', kategorie: 'wraps', typ: 'wrap', foto: true, name: 'Veggie Goat Wrap',
@@ -181,7 +184,7 @@ window.PRODUKTE = [
     id: 'hot-chicken-teriyaki-wrap', kategorie: 'wraps', typ: 'wrap', foto: true, tortilla: 'tortilla-gegrillt', name: 'Hot Chicken Teriyaki Wrap',
     beschreibung: 'Frisch gegrillter Wrap mit Hähnchen-Filet, Reis, Babyspinat, Kirschtomaten, Gurken, Frischkäse und Teriyaki Sauce.',
     zutaten: ['haehnchen', 'reis', 'spinat', 'tomate', 'gurke', 'frischkaese', 'teriyaki'],
-    merkmale: ['warm'], preis: null,
+    merkmale: ['warm'], preis: '9,95 €',
   },
   {
     id: 'hot-kebab-wrap', kategorie: 'wraps', typ: 'wrap', foto: true, tortilla: 'tortilla-gegrillt', name: 'Hot Kebab Wrap',
@@ -195,19 +198,19 @@ window.PRODUKTE = [
     id: 'pesto-chicken-flatbread', kategorie: 'flatbreads', typ: 'sandwich', foto: true, name: 'Pesto Chicken Flatbread',
     beschreibung: 'Frisch gegrilltes Flatbread mit Hähnchen-Filet, Strauchtomaten, Mozzarella, Babyspinat, Frischkäse und Chimichurri.',
     schichten: ['fladen_unten', 'frischkaese', 'spinat', 'haehnchen', 'tomate', 'mozzarella', 'chimichurri', 'fladen_oben'],
-    preis: null,
+    preis: '5,45 €',
   },
   {
     id: 'oliven-schafskaese-flatbread', kategorie: 'flatbreads', typ: 'sandwich', foto: true, name: 'Oliven Schafskäse Flatbread',
     beschreibung: 'Frisch gegrilltes Flatbread mit Schafskäse, Oliventapenade, Strauchtomaten, Kresse, Rucola und Frischkäse.',
     schichten: ['fladen_unten', 'frischkaese', 'tapenade', 'rucola', 'tomate', 'schafskaese', 'kresse', 'fladen_oben'],
-    merkmale: ['vegetarisch'], preis: null,
+    merkmale: ['vegetarisch'], preis: '5,25 €',
   },
   {
     id: 'creamy-coriander-avocado-flatbread', kategorie: 'flatbreads', typ: 'sandwich', foto: true, name: 'Creamy Coriander Avocado Flatbread',
     beschreibung: 'Frisch gegrilltes Flatbread mit Avocado, Strauchtomaten, ital. Hartkäse, Koriander, Mexican Salsa und Frischkäse.',
     schichten: ['fladen_unten', 'frischkaese', 'salsa', 'avocado', 'tomate', 'hartkaese', 'koriander', 'fladen_oben'],
-    merkmale: ['vegetarisch'], preis: null,
+    merkmale: ['vegetarisch'], preis: '5,25 €',
   },
 
   /* ================= SANDWICHES ================= */
@@ -215,33 +218,33 @@ window.PRODUKTE = [
     id: 'avocado-mozzarella-sandwich', kategorie: 'sandwiches', typ: 'sandwich', foto: true, name: 'Avocado Mozzarella Sandwich',
     beschreibung: 'Frisch gegrilltes Sandwich mit Avocado, Mozzarella, Strauchtomaten, Babyspinat, Basilikum und Sundried Tomato Aufstrich.',
     schichten: ['brot_unten', 'sundried', 'spinat', 'tomate', 'mozzarella', 'avocado', 'basilikum', 'brot_oben'],
-    merkmale: ['vegetarisch'], preis: null,
+    merkmale: ['vegetarisch'], preis: '5,25 €',
   },
   {
     id: 'chicken-avocado-sandwich', kategorie: 'sandwiches', typ: 'sandwich', foto: true, name: 'Chicken Avocado Sandwich',
     beschreibung: 'Frisch gegrilltes Sandwich mit Hähnchen-Filetstreifen, Avocado, Babyspinat, Strauchtomaten, Basilikum und Sundried Tomato Aufstrich.',
     schichten: ['brot_unten', 'sundried', 'spinat', 'haehnchen', 'avocado', 'tomate', 'basilikum', 'brot_oben'],
-    preis: null,
+    preis: '5,45 €',
   },
   {
     id: 'vegan-sweet-potato-sandwich', kategorie: 'sandwiches', typ: 'sandwich', foto: true, name: 'Vegan Sweet Potato Sandwich',
     beschreibung: 'Frisch gegrilltes Sandwich mit Süßkartoffel, Rotkohl, Babyspinat, Crunchy Onions, frischer Kresse und Miso Mayo.',
     schichten: ['brot_unten', 'misomayo', 'spinat', 'suesskartoffel', 'rotkohl', 'roestzwiebeln', 'kresse', 'brot_oben'],
-    merkmale: ['vegan'], preis: null,
+    merkmale: ['vegan'], preis: '5,25 €',
   },
 
   /* ================= SWEETS (ohne Animation) ================= */
-  { id: 'mango-kokosmilchreis', kategorie: 'sweets', typ: 'einfach', name: 'Mango Kokosmilchreis', beschreibung: '', merkmale: ['vegetarisch'] },
-  { id: 'acai-smoothie-bowl', kategorie: 'sweets', typ: 'einfach', name: 'Açaí Smoothie Bowl', beschreibung: 'Mit Erdbeeren, roten Beeren, Açaí, Banane, Haferflocken und Mandeln.', merkmale: ['vegan'] },
-  { id: 'bircher-muesli', kategorie: 'sweets', typ: 'einfach', name: 'Bircher Müsli', beschreibung: 'Mit Granatapfelkernen.', merkmale: ['vegetarisch'] },
-  { id: 'himbeer-mandel-brownie', kategorie: 'sweets', typ: 'einfach', name: 'Himbeer Mandel Brownie', beschreibung: 'Mit Schokolade und Haselnüssen.', merkmale: ['vegetarisch'] },
-  { id: 'carrot-cake', kategorie: 'sweets', typ: 'einfach', name: 'Carrot Cake', beschreibung: 'Mit Frischkäse-Topping und Pistazien.', merkmale: ['vegetarisch'] },
-  { id: 'double-chocolate-muffin', kategorie: 'sweets', typ: 'einfach', name: 'Double Chocolate Muffin', beschreibung: '', merkmale: ['vegan'] },
-  { id: 'blueberry-crumble-muffin', kategorie: 'sweets', typ: 'einfach', name: 'Blueberry Crumble Muffin', beschreibung: '', merkmale: ['vegetarisch'] },
+  { id: 'mango-kokosmilchreis', kategorie: 'sweets', typ: 'einfach', name: 'Mango Kokosmilchreis', beschreibung: '', merkmale: ['vegetarisch'], preis: '4,25 €' },
+  { id: 'acai-smoothie-bowl', kategorie: 'sweets', typ: 'einfach', name: 'Açaí Smoothie Bowl', beschreibung: 'Mit Erdbeeren, roten Beeren, Açaí, Banane, Haferflocken und Mandeln.', merkmale: ['vegan'], preis: '5,75 €' },
+  { id: 'bircher-muesli', kategorie: 'sweets', typ: 'einfach', name: 'Bircher Müsli', beschreibung: 'Mit Granatapfelkernen.', merkmale: ['vegetarisch'], preis: '5,25 €' },
+  { id: 'himbeer-mandel-brownie', kategorie: 'sweets', typ: 'einfach', name: 'Himbeer Mandel Brownie', beschreibung: 'Mit Schokolade und Haselnüssen.', merkmale: ['vegetarisch'], preis: '3,95 €' },
+  { id: 'carrot-cake', kategorie: 'sweets', typ: 'einfach', name: 'Carrot Cake', beschreibung: 'Mit Frischkäse-Topping und Pistazien.', merkmale: ['vegetarisch'], preis: '3,95 €' },
+  { id: 'double-chocolate-muffin', kategorie: 'sweets', typ: 'einfach', name: 'Double Chocolate Muffin', beschreibung: '', merkmale: ['vegan'], preis: '4,25 €' },
+  { id: 'blueberry-crumble-muffin', kategorie: 'sweets', typ: 'einfach', name: 'Blueberry Crumble Muffin', beschreibung: '', merkmale: ['vegetarisch'], preis: '4,25 €' },
   { id: 'red-berry-granola-yoghurt', kategorie: 'sweets', typ: 'einfach', name: 'Red Berry Granola Yoghurt', beschreibung: '', merkmale: ['vegetarisch'] },
   { id: 'mango-matcha-yoghurt', kategorie: 'sweets', typ: 'einfach', name: 'Mango Matcha Yoghurt', beschreibung: '', merkmale: ['vegetarisch'] },
-  { id: 'pain-au-chocolat', kategorie: 'sweets', typ: 'einfach', name: 'Pain au Chocolat', beschreibung: '', merkmale: ['vegan'] },
-  { id: 'vegan-croissant', kategorie: 'sweets', typ: 'einfach', name: 'Vegan Croissant', beschreibung: '', merkmale: ['vegan'] },
+  { id: 'pain-au-chocolat', kategorie: 'sweets', typ: 'einfach', name: 'Pain au Chocolat', beschreibung: '', merkmale: ['vegan'], preis: '3,45 €' },
+  { id: 'vegan-croissant', kategorie: 'sweets', typ: 'einfach', name: 'Vegan Croissant', beschreibung: '', merkmale: ['vegan'], preis: '3,25 €' },
   { id: 'cinnamon-swirl', kategorie: 'sweets', typ: 'einfach', name: 'Cinnamon Swirl', beschreibung: '', merkmale: ['vegetarisch'] },
   { id: 'cranberry-porridge-bread', kategorie: 'sweets', typ: 'einfach', name: 'Cranberry Porridge Bread', beschreibung: '', merkmale: ['vegetarisch'] },
 ];

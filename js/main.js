@@ -53,7 +53,7 @@
       return `<article class="snack reveal" id="p-${p.id}" data-merkmale="${(p.merkmale || []).join(' ')}">
         <div class="produkt-titel"><h3>${esc(p.name)}</h3>${merkmale}</div>
         ${p.beschreibung ? `<p>${esc(p.beschreibung)}</p>` : ''}
-        <div class="produkt-fuss">${hinzuForm(p)}</div>
+        <div class="produkt-fuss">${p.preis ? `<span class="preis">${esc(p.preis)}</span>` : ''}${hinzuForm(p)}</div>
       </article>`;
     }
     return `<article class="produkt reveal" id="p-${p.id}" data-merkmale="${(p.merkmale || []).join(' ')}">
@@ -350,6 +350,7 @@
   $$('[data-email]').forEach((a) => { a.href = `mailto:${E.email}`; a.textContent = E.email; });
   $$('[data-telefon]').forEach((a) => { a.href = `tel:${E.telefon.replace(/\s/g, '')}`; a.textContent = E.telefon; });
   $$('[data-ort]').forEach((el) => { el.textContent = E.ort; });
+  $$('[data-preishinweis]').forEach((el) => { el.textContent = E.preisHinweis || ''; el.hidden = !E.preisHinweis; });
   $('#jahr').textContent = new Date().getFullYear();
 
   /* ---------- Menü (Handy) ---------- */
